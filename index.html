@@ -81,8 +81,13 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .days{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .days.long{background:var(--r);color:#fff}
 .lk{display:inline-flex;gap:10px;flex-wrap:wrap}
-.days.past{background:#6b7280;color:#fff}
-.card.past .ph img{filter:grayscale(.55);opacity:.85}
+.endb{position:absolute;left:8px;top:8px;background:#111;color:#fff;font-weight:800;font-size:15px;letter-spacing:.12em;padding:4px 12px;border-radius:4px;box-shadow:0 0 0 2px #fff;z-index:1}.endt{color:#d23b2f;font-weight:800}
+#lb{border:0;border-radius:14px;padding:0;width:min(1040px,94vw);max-height:92vh;background:var(--bg);color:var(--ink)}#lb::backdrop{background:#000b}
+.lbw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);max-height:92vh}.lbm{background:#111;display:grid;place-items:center;position:relative;min-height:320px}.lbm img,.lbm video{max-width:100%;max-height:92vh;object-fit:contain;display:block}
+.lbi{padding:22px 22px 18px;overflow:auto;max-height:92vh}.lbi h3{margin:0 0 6px;font-size:20px}.lbi .copy{white-space:pre-wrap;-webkit-line-clamp:unset;display:block;max-height:none}.lbx{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.lbact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lbact a,.lbact button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}.lbact .pri{background:var(--g);border-color:var(--g);color:#fff}
+.vnote{position:absolute;left:10px;bottom:10px;right:10px;background:#000c;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px}
+@media(max-width:760px){.lbw{grid-template-columns:1fr;overflow:auto}.lbm img{max-height:60vh}.lbi{max-height:none;overflow:visible}}
 .fmt{position:absolute;right:8px;bottom:8px;background:#000000a0;color:#fff;font-size:12px;padding:3px 7px;border-radius:4px}
 .cb{padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
 .cb .br{font-weight:600;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px}.cb .br .bn{white-space:nowrap}.cb .br .mute{font-weight:400}
@@ -290,8 +295,9 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
   <div id="vBrands" hidden><p class="mute" style="margin:18px 0">브랜드를 누르면 그 브랜드의 광고만 모아 봅니다. 숫자는 현재 게재 중인 광고 기준입니다.</p><div id="brandGrid"></div></div>
   <div id="vMap" hidden><p class="mute" style="margin:18px 0">브랜드별로 각 소구점이 들어간 광고의 비율(%)입니다. 색이 진할수록 그 브랜드가 해당 소구점에 집중하고 있습니다. 소구점은 광고 문구의 키워드로 자동 분류해 한 광고에 여러 개가 붙을 수 있습니다.</p><div class="heat" id="heat"></div></div>
   <details><summary>데이터와 분류 기준</summary><div id="method" class="mute"></div></details>
-</div><nav class="tabs" aria-label="보기"><div class="tt">보기</div><a href="#all" style="--c:#1f6bff" data-v="all"><span>전체광고</span><span class="n"></span></a><a href="#fav" style="--c:#f5a300" data-v="fav"><span>★ 즐겨찾기</span><span class="n"></span></a><a href="#zeroid" style="--c:#11815a" data-v="zeroid"><span>제로이드</span><span class="n"></span></a><a href="#dermo" style="--c:#2a7de1" data-v="dermo"><span>더모코스메틱</span><span class="n"></span></a><a href="#oytop" style="--c:#7c4dff" data-v="oytop"><span>올리브영 상위</span><span class="n"></span></a><a href="#oysale" style="--c:#12a150" data-v="oysale"><span>올영세일</span><span class="n"></span></a><a href="#otuk" style="--c:#f2711c" data-v="otuk"><span>오특</span><span class="n"></span></a><a href="#oylive" style="--c:#e2337a" data-v="oylive"><span>올영라이브</span><span class="n"></span></a><a href="#long" style="--c:#d23b2f" data-v="long"><span>장기게재</span><span class="n"></span></a><a href="#kwb" style="--c:#8a6d3b" data-v="kwb"><span>키워드발견브랜드</span><span class="n"></span></a><a href="#map" style="--c:#0f9bb5" data-v="map"><span>소구점지도</span><span class="n"></span></a></nav></div></div></main>
+</div><nav class="tabs" aria-label="보기"><div class="tt">보기</div><a href="#all" style="--c:#1f6bff" data-v="all"><span>전체광고</span><span class="n"></span></a><a href="#fav" style="--c:#f5a300" data-v="fav"><span>★ 즐겨찾기</span><span class="n"></span></a><a href="#zeroid" style="--c:#11815a" data-v="zeroid"><span>제로이드</span><span class="n"></span></a><a href="#dermo" style="--c:#2a7de1" data-v="dermo"><span>더모코스메틱</span><span class="n"></span></a><a href="#oytop" style="--c:#7c4dff" data-v="oytop"><span>올리브영 상위</span><span class="n"></span></a><a href="#oysale" style="--c:#12a150" data-v="oysale"><span>올영세일</span><span class="n"></span></a><a href="#otuk" style="--c:#f2711c" data-v="otuk"><span>오특</span><span class="n"></span></a><a href="#oylive" style="--c:#e2337a" data-v="oylive"><span>올영라이브</span><span class="n"></span></a><a href="#long" style="--c:#d23b2f" data-v="long"><span>장기게재</span><span class="n"></span></a><a href="#ended" style="--c:#111" data-v="ended"><span>종료 광고</span><span class="n"></span></a><a href="#kwb" style="--c:#8a6d3b" data-v="kwb"><span>키워드발견브랜드</span><span class="n"></span></a><a href="#map" style="--c:#0f9bb5" data-v="map"><span>소구점지도</span><span class="n"></span></a></nav></div></div></main>
 
+<dialog id="lb" aria-label="광고 크게 보기"><div class="lbw"><div class="lbm" id="lbm"></div><div class="lbi" id="lbi"></div></div><button class="lbx" id="lbx" aria-label="닫기">✕</button></dialog>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -300,7 +306,7 @@ const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'#';
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('adfav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('adfav',JSON.stringify([...FAV]))}catch(e){}};
 const KWG=['키워드 발견 브랜드','올리브영 공식','큐레이션·매체 계정'];
-const VF={all:a=>true,fav:a=>FAV.has(a.id),zeroid:a=>bmap[a.brand].group==='자사',dermo:a=>bmap[a.brand].group==='더모코스메틱',oytop:a=>bmap[a.brand].group==='올리브영 상위',oysale:a=>a.oy.includes('올영세일'),otuk:a=>a.oy.includes('오특'),oylive:a=>a.oy.includes('올영라이브'),long:a=>a.days>=LONG,kwb:a=>KWG.includes(bmap[a.brand].group)};
+const VF={all:a=>true,fav:a=>FAV.has(a.id),zeroid:a=>bmap[a.brand].group==='자사',dermo:a=>bmap[a.brand].group==='더모코스메틱',oytop:a=>bmap[a.brand].group==='올리브영 상위',oysale:a=>a.oy.includes('올영세일'),otuk:a=>a.oy.includes('오특'),oylive:a=>a.oy.includes('올영라이브'),long:a=>a.days>=LONG&&!isPast(a),ended:a=>isPast(a),kwb:a=>KWG.includes(bmap[a.brand].group)};
 let OCR={},SIM={},D=null,INS=null,IMG={},view='all',grp='전체',oyt='전체',bmap={};const OYK=['오특','올영세일','올영라이브'];
 const LONG=30;
 
@@ -337,11 +343,11 @@ function card(a){
   const img=src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy">`:`<div class="none">${a.img?(IMG[a.brand]?'이미지 없음':'이미지 불러오는 중'):'이미지 없음'}</div>`;
   const ver=a.variants>1?` · 버전 ${a.variants}개`:'';
   const vid=a.has_video||a.format==='영상';
-  return`<article class="card${isPast(a)?' past':''}" style="position:relative"><a class="ph" href="${safeUrl(a.url)}" target="_blank" rel="noopener" title="${vid?'광고 라이브러리에서 영상 재생':'광고 라이브러리에서 원본 보기'}">${img}${vid?'<span class="play"></span>':''}${isPast(a)?`<span class="days past">종료·미확인 · ${a.days}일 게재</span>`:`<span class="days${a.days>=LONG?' long':''}">${a.days}일째 게재</span>`}<span class="fmt">${esc(a.format)}</span></a><button class="star" data-fav="${esc(a.id)}" aria-pressed="${FAV.has(a.id)}" aria-label="즐겨찾기" title="즐겨찾기">${FAV.has(a.id)?'★':'☆'}</button>
+  return`<article class="card${isPast(a)?' past':''}" style="position:relative"><a class="ph" href="${origUrl(a)}" data-view="${esc(a.id)}" title="크게 보기">${img}${vid?'<span class="play"></span>':''}${isPast(a)?'<span class="endb">종료</span>':`<span class="days${a.days>=LONG?' long':''}">${a.days}일째 게재</span>`}<span class="fmt">${esc(a.format)}</span></a><button class="star" data-fav="${esc(a.id)}" aria-pressed="${FAV.has(a.id)}" aria-label="즐겨찾기" title="즐겨찾기">${FAV.has(a.id)?'★':'☆'}</button>
   <div class="cb"><div class="br"><button class="bn" data-go="all" data-brand="${esc(a.brand)}">${esc(b.name)}</button><span class="mute small">${esc(a.start)} 시작${isPast(a)?' · '+esc(a.last_seen.slice(5).replace('-','/'))+' 마지막 확인':''}</span></div>
   <div class="copy">${esc(a.body||a.title)}</div>${(a.body||'').length>90?'<button class="more">더 보기</button>':''}
   <div class="tags">${a.oy.filter(t=>OYK.includes(t)).map(t=>`<button class="tag oyt${t==='오특'?' ot':t==='올영라이브'?' lv':''}" data-go="${t==='오특'?'otuk':t==='올영라이브'?'oylive':'oysale'}">${esc(t)}</button>`).join('')}${a.appeals.map(t=>`<button class="tag" data-go="all" data-appeal="${esc(t)}">${esc(t)}</button>`).join('')}${a.creative.slice(1).map(t=>`<button class="tag c" data-go="all" data-fmt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-  <div class="foot"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}${ver}</span><span class="lk">${SIM[a.id]?`<button class="simbtn" data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}${SAVE&&IMG[a.brand]&&IMG[a.brand][a.id]?`<a href="images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${vid?'영상 보기':'라이브러리에서 보기'}</a></span></div></div></article>`;
+  <div class="foot"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}${ver}</span><span class="lk">${SIM[a.id]?`<button class="simbtn" data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}${SAVE&&IMG[a.brand]&&IMG[a.brand][a.id]?`<a href="images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}<button class="simbtn" data-view="${esc(a.id)}">크게 보기</button></span></div></div></article>`;
 }
 function filtered(){
   const fb=$('#fBrand').value,fa=$('#fAppeal').value,ff=$('#fFmt').value,q=$('#fQ').value.trim().toLowerCase();
@@ -358,7 +364,7 @@ function renderAds(){
   const r=filtered();
   $('#prodChip').hidden=!PROD;if(PROD)$('#prodChip span').textContent='상품: '+((PRODS.get(PROD)||{}).name||'');
   const np=r.filter(isPast).length;$('#count').textContent=`광고 ${r.length.toLocaleString()}개`+(np?` (지난 광고 ${np.toLocaleString()}개 포함)`:'');
-  if(!r.length){$('#ads').innerHTML=`<div class="empty">${view==='fav'&&!FAV.size?'아직 즐겨찾기한 광고가 없습니다. 마음에 드는 광고 이미지의 ☆를 눌러 보세요.':view==='oylive'?'지금 올영라이브 문구가 들어간 광고가 없습니다. 매일 아침 갱신 때 새로 찾아 채웁니다.':'조건에 맞는 광고가 없습니다. 필터를 줄여 보세요.'}</div>`;return}
+  if(!r.length){$('#ads').innerHTML=`<div class="empty">${view==='fav'&&!FAV.size?'아직 즐겨찾기한 광고가 없습니다. 마음에 드는 광고 이미지의 ☆를 눌러 보세요.':view==='ended'?'아직 종료로 확인된 광고가 없습니다.':view==='oylive'?'지금 올영라이브 문구가 들어간 광고가 없습니다. 매일 아침 갱신 때 새로 찾아 채웁니다.':'조건에 맞는 광고가 없습니다. 필터를 줄여 보세요.'}</div>`;return}
   if(view==='long'&&$('#fSort').value==='days'){
     const tiers=[[90,1e9,'90일 이상 · 가장 오래 살아남은 소재'],[60,90,'60–89일'],[30,60,'30–59일']];
     $('#ads').innerHTML=tiers.map(([lo,hi,l])=>{const g=r.filter(a=>a.days>=lo&&a.days<hi);return g.length?`<div class="grp"><h3>${l}</h3><span class="mute small">${g.length}개</span></div><div class="grid">${g.map(card).join('')}</div>`:''}).join('');
@@ -401,17 +407,17 @@ function route(){
   view=(h in VF||h==='brands'||h==='map')?h:'all';
   if(h.startsWith('brand-')&&bmap[h.slice(6)])$('#fBrand').value=h.slice(6);
   document.querySelectorAll('nav.tabs a').forEach(a=>{a.setAttribute('aria-current',a.dataset.v===view?'page':'false');if(a.dataset.v===view&&innerWidth<=900)a.scrollIntoView({inline:'center',block:'nearest'});const f=VF[a.dataset.v];a.querySelector('.n').textContent=f?D.ads.filter(f).length:''});
-  $('#grpChips').hidden=!['all','fav','oysale','otuk','oylive','long','kwb'].includes(view);
+  $('#grpChips').hidden=!['all','fav','oysale','otuk','oylive','long','kwb','ended'].includes(view);
   $('#vAds').hidden=!(view in VF);$('#vBrands').hidden=view!=='brands';$('#vMap').hidden=view!=='map';
   const no=k=>D.ads.filter(a=>a.oy.includes(k)),nb=k=>new Set(no(k).map(a=>a.brand)).size;
-  $('#viewDesc').textContent=view==='oysale'?`광고 문구에 '올영세일'이 들어간 광고 ${no('올영세일').length}개 · ${nb('올영세일')}개 브랜드. 세일 기간에 어떤 제품과 혜택을 앞세우는지 비교해 보세요.`:view==='otuk'?`광고 문구에 '오특(오늘의 특가)'이 들어간 광고 ${no('오특').length}개 · ${nb('오특')}개 브랜드. 하루 특가에 어떤 제품과 할인 폭을 거는지 볼 수 있습니다.`:view==='fav'?`★를 눌러 저장한 광고 ${FAV.size}개입니다. 즐겨찾기는 이 브라우저에 저장돼 다음에 열어도 남아 있습니다.`:view==='zeroid'?'자사 제로이드의 게재 중 광고입니다.':view==='dermo'?'더모코스메틱 브랜드(라로슈포제·아벤느·바이오더마·세타필·에스트라·일리윤·닥터지·셀퓨전씨·이지듀·CNP)의 광고입니다.':view==='oytop'?'올리브영 상위 브랜드(라운드랩·메디큐브·달바·바이오던스·브링그린·넘버즈인·마녀공장·아누아)의 광고입니다.':view==='oylive'?`광고 문구에 '올영라이브(올리브영 라이브)'가 들어간 광고 ${no('올영라이브').length}개입니다. 라이브 방송 예고·혜택을 어떻게 알리는지 볼 수 있습니다.`:view==='kwb'?'올영세일·오특 키워드로 새로 찾은 계정의 광고입니다. 등록하지 않은 브랜드, 올리브영 공식, 큐레이션·매체 계정이 함께 있어 아래 칩으로 나눠 볼 수 있습니다.':view==='long'?`현재도 게재 중이면서 ${LONG}일 이상 켜져 있는 광고입니다. 오래 살아남은 소재일수록 효율이 검증됐다고 볼 수 있습니다.`:'수집된 모든 게재 중 광고입니다. 브랜드·소구점·소재 유형으로 좁혀 볼 수 있습니다.';
+  $('#viewDesc').textContent=view==='oysale'?`광고 문구에 '올영세일'이 들어간 광고 ${no('올영세일').length}개 · ${nb('올영세일')}개 브랜드. 세일 기간에 어떤 제품과 혜택을 앞세우는지 비교해 보세요.`:view==='otuk'?`광고 문구에 '오특(오늘의 특가)'이 들어간 광고 ${no('오특').length}개 · ${nb('오특')}개 브랜드. 하루 특가에 어떤 제품과 할인 폭을 거는지 볼 수 있습니다.`:view==='fav'?`★를 눌러 저장한 광고 ${FAV.size}개입니다. 즐겨찾기는 이 브라우저에 저장돼 다음에 열어도 남아 있습니다.`:view==='zeroid'?'자사 제로이드의 게재 중 광고입니다.':view==='dermo'?'더모코스메틱 브랜드(라로슈포제·아벤느·바이오더마·세타필·에스트라·일리윤·닥터지·셀퓨전씨·이지듀·CNP)의 광고입니다.':view==='oytop'?'올리브영 상위 브랜드(라운드랩·메디큐브·달바·바이오던스·브링그린·넘버즈인·마녀공장·아누아)의 광고입니다.':view==='oylive'?`광고 문구에 '올영라이브(올리브영 라이브)'가 들어간 광고 ${no('올영라이브').length}개입니다. 라이브 방송 예고·혜택을 어떻게 알리는지 볼 수 있습니다.`:view==='kwb'?'올영세일·오특 키워드로 새로 찾은 계정의 광고입니다. 등록하지 않은 브랜드, 올리브영 공식, 큐레이션·매체 계정이 함께 있어 아래 칩으로 나눠 볼 수 있습니다.':view==='ended'?`최근 수집에서 더 이상 보이지 않은 광고 ${D.ads.filter(isPast).length}개입니다. 게재가 끝났거나 수집 범위에서 빠진 광고로, 마지막으로 확인한 날짜가 카드에 표시됩니다. 사이트에 저장해 둔 이미지로 계속 볼 수 있습니다.`:view==='long'?`현재도 게재 중이면서 ${LONG}일 이상 켜져 있는 광고입니다. 오래 살아남은 소재일수록 효율이 검증됐다고 볼 수 있습니다.`:'수집된 모든 게재 중 광고입니다. 브랜드·소구점·소재 유형으로 좁혀 볼 수 있습니다.';
   const oi=INS&&INS.oy_bullets;$('#oyIns').hidden=!(oi&&oi.length&&(view==='oysale'||view==='otuk'||view==='kwb'));
   if(oi){$('#oyInsT').textContent=INS.oy_title||'올영세일 인사이트';$('#oyInsL').innerHTML=oi.map(b=>`<li><b>${esc(b.title)}</b><span>${esc(b.body)}</span></li>`).join('')}
   if(view==='brands')renderBrands();else if(view==='map')renderMap();else renderAds();
 }
 function method(){
   const s=D.summary;
-  $('#method').innerHTML=`<p>출처: Meta 광고 라이브러리(대한민국, 게재 중). 한 번 수집된 광고는 지워지지 않고 쌓이며, 이번 수집에서 보이지 않은 광고는 '종료·미확인'(회색)으로 표시됩니다. 마지막 확인 후 180일이 지나면 정리됩니다. 브랜드마다 공식 페이지의 최신 광고와, ${s.long_cutoff_days}일 전 이전에 시작한 광고를 각각 최대 30개씩 가져옵니다. 광고가 아주 많은 브랜드는 일부만 보일 수 있어 '수집분' 기준입니다.</p>
+  $('#method').innerHTML=`<p>출처: Meta 광고 라이브러리(대한민국, 게재 중). 한 번 수집된 광고는 지워지지 않고 쌓이며, 이번 수집에서 보이지 않은 광고는 '종료'로 표시되고 '종료 광고' 탭에 모입니다(게재가 끝났거나 수집 범위에서 빠진 경우). 마지막 확인 후 180일이 지나면 정리됩니다. 브랜드마다 공식 페이지의 최신 광고와, ${s.long_cutoff_days}일 전 이전에 시작한 광고를 각각 최대 30개씩 가져옵니다. 광고가 아주 많은 브랜드는 일부만 보일 수 있어 '수집분' 기준입니다.</p>
   <p>게재 기간 = 오늘 − 게재 시작일. 소구점은 광고 문구·제목의 키워드로 자동 분류합니다(예: 할인·프로모션 = 할인, %, 세일, 1+1, 증정…). 소재 유형은 메타가 표시하는 형식(이미지·영상·다이내믹·캐러셀)과, 크리에이터·파트너십 게시, 버전 수를 함께 봅니다.</p>
   <p>수집 기록: ${s.log.map(esc).join(' · ')}</p>`;
 }
@@ -529,10 +535,10 @@ function renderSearch(){
   const re=new RegExp('('+[phrase,...words].map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
   $('#sRes').innerHTML=r.slice(0,60).map(({a,t,o,inO})=>{const src=thumbOf(a),b=bmap[a.brand],i=t.toLowerCase().indexOf(words[0]),st=Math.max(0,i-80);
     const snip=(st?'…':'')+t.slice(st,st+320)+(t.length>st+320?'…':'');
-    return`<article class="sr"><a class="im" href="${safeUrl(a.url)}" target="_blank" rel="noopener" title="광고 라이브러리에서 원본 보기">${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy">`:''}${a.has_video||a.format==='영상'?'<span class="play"></span>':''}</a>
-    <div><div class="hd"><b>${esc(b.name)}</b><span class="mute">${esc(a.start)} 시작 · ${isPast(a)?'종료·미확인':a.days+'일째 게재'} · ${esc(a.format)}</span>${a.oy.filter(x=>OYK.includes(x)).map(x=>`<span class="tag oyt${x==='오특'?' ot':x==='올영라이브'?' lv':''}">${esc(x)}</span>`).join('')}</div>
+    return`<article class="sr"><a class="im" href="${origUrl(a)}" data-view="${esc(a.id)}" title="크게 보기">${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy">`:''}${a.has_video||a.format==='영상'?'<span class="play"></span>':''}</a>
+    <div><div class="hd"><b>${esc(b.name)}</b><span class="mute">${esc(a.start)} 시작 · ${isPast(a)?'<b class="endt">종료</b>':a.days+'일째 게재'} · ${esc(a.format)}</span>${a.oy.filter(x=>OYK.includes(x)).map(x=>`<span class="tag oyt${x==='오특'?' ot':x==='올영라이브'?' lv':''}">${esc(x)}</span>`).join('')}</div>
     <div class="tx">${esc(snip).replace(re,'<mark>$1</mark>')}</div>${inO?`<div class="ocr"><b>이미지 속 글자</b> ${esc(o.length>220?o.slice(0,220)+'…':o).replace(re,'<mark>$1</mark>')}</div>`:''}
-    <div class="foot" style="margin-top:8px"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</span><span class="lk">${SIM[a.id]?`<button class="simbtn" data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">라이브러리에서 보기</a></span></div></div></article>`}).join('')||'<div class="empty">검색 결과가 없습니다. 단어를 줄이거나 다른 표현으로 찾아 보세요.</div>';
+    <div class="foot" style="margin-top:8px"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</span><span class="lk">${SIM[a.id]?`<button class="simbtn" data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}<button class="simbtn" data-view="${esc(a.id)}">크게 보기</button></span></div></div></article>`}).join('')||'<div class="empty">검색 결과가 없습니다. 단어를 줄이거나 다른 표현으로 찾아 보세요.</div>';
 }
 /* 유사 이미지: data/sim.json = 광고ID → 밝기 패턴(dHash 64비트, 16진수 16자) + 4×4 영역 평균색(RGB 16개, 96자) */
 const POP=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4];
@@ -546,13 +552,35 @@ function renderSimilar(id){
   const a=byId.get(id),sig=SIM[id];
   if(!a||!sig){$('#simTop').innerHTML='<div class="empty">이 광고는 이미지 비교 정보가 없습니다.</div>';$('#simRes').innerHTML='';return}
   const b=bmap[a.brand],src=thumbOf(a);
-  $('#simTop').innerHTML=`<div>${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}">`:''}</div><div><p class="mute small" style="margin:0 0 4px">기준 광고</p><h3 style="margin:0 0 6px">${esc(b.name)}</h3><p class="mute small" style="margin:0 0 8px">${esc(a.start)} 시작 · ${isPast(a)?'종료·미확인':a.days+'일째 게재'} · ${esc(a.format)}</p><div class="copy open">${esc(a.body||a.title)}</div>${OCR[a.id]?`<div class="ocr"><b>이미지 속 글자</b> ${esc(OCR[a.id])}</div>`:''}<p style="margin-top:10px"><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">라이브러리에서 보기</a></p></div>`;
+  $('#simTop').innerHTML=`<div>${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" data-view="${esc(a.id)}" style="cursor:zoom-in">`:''}</div><div><p class="mute small" style="margin:0 0 4px">기준 광고</p><h3 style="margin:0 0 6px">${esc(b.name)}</h3><p class="mute small" style="margin:0 0 8px">${esc(a.start)} 시작 · ${isPast(a)?'<b class="endt">종료</b>':a.days+'일째 게재'} · ${esc(a.format)}</p><div class="copy open">${esc(a.body||a.title)}</div>${OCR[a.id]?`<div class="ocr"><b>이미지 속 글자</b> ${esc(OCR[a.id])}</div>`:''}<p style="margin-top:10px"><button class="simbtn" data-view="${esc(a.id)}">크게 보기</button></p></div>`;
   const g=$('#simGrp').value,lv=$('#simLive').value;
   const r=D.ads.filter(x=>x.id!==id&&SIM[x.id]&&(!lv||!isPast(x))&&(g!=='same'||x.brand===a.brand)&&(g!=='other'||x.brand!==a.brand)).map(x=>({x,d:simDist(sig,SIM[x.id])})).sort((p,q)=>p.d-q.d).slice(0,24);
   $('#simRes').innerHTML=r.length?`<div class="grid">${r.map(({x,d})=>card(x).replace('<span class="fmt">',`<span class="simsc">유사도 ${Math.max(0,Math.round(100*(1-d)))}%</span><span class="fmt">`)).join('')}</div>`:'<div class="empty">조건에 맞는 광고가 없습니다.</div>';
 }
+/* 크게 보기: 메타 광고 라이브러리로 나가지 않고 사이트에 저장한 원본 이미지를 보여줌 */
+function origUrl(a){return SAVE&&a.img?`images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg`:(thumbOf(a)||'#')}
+function openView(id){
+  const a=(renderSimilar.m||(renderSimilar.m=new Map(D.ads.map(x=>[x.id,x])))).get(id);if(!a)return;
+  const b=bmap[a.brand],th=thumbOf(a),vid=a.has_video||a.format==='영상';
+  const media=a.video?`<video controls playsinline preload="metadata" poster="${th||''}" src="${esc(a.video)}"></video>`:`<img id="lbimg" alt="${esc(b.name)} 광고 이미지" src="${origUrl(a)}">`;
+  $('#lbm').innerHTML=media+(vid&&!a.video?`<div class="vnote">영상 광고입니다. 영상 파일은 아직 저장하지 않아 첫 화면 이미지만 보여 드립니다.</div>`:'')+(isPast(a)?'<span class="endb">종료</span>':'');
+  const im=$('#lbimg');if(im&&th)im.onerror=()=>{im.onerror=null;im.src=th};
+  $('#lbi').innerHTML=`<p class="mute small" style="margin:0 0 4px">${esc(b.group||'')}</p><h3>${esc(b.name)}</h3>
+  <p class="mute small" style="margin:0 0 12px">${esc(a.start)} 시작 · ${isPast(a)?`<b class="endt">종료</b> · ${esc(a.last_seen)} 마지막 확인 · ${a.days}일 게재`:a.days+'일째 게재'} · ${esc(a.format)}${a.variants>1?' · 버전 '+a.variants+'개':''}</p>
+  ${a.title&&!badTxt(a.title)?`<p style="margin:0 0 8px;font-weight:700">${esc(a.title)}</p>`:''}<div class="copy">${esc(a.body||'')}</div>
+  ${OCR[a.id]?`<div class="ocr" style="margin-top:12px"><b>이미지 속 글자</b> ${esc(OCR[a.id])}</div>`:''}
+  <div class="tags" style="margin-top:12px">${a.oy.filter(t=>OYK.includes(t)).map(t=>`<span class="tag oyt${t==='오특'?' ot':t==='올영라이브'?' lv':''}">${esc(t)}</span>`).join('')}${a.appeals.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <p class="mute small" style="margin:12px 0 0">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</p>
+  <div class="lbact">${SAVE&&a.img?`<a class="pri" href="${origUrl(a)}" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}${SIM[a.id]?`<button data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}<button data-fav="${esc(a.id)}" class="star" aria-pressed="${FAV.has(a.id)}" style="position:static;width:auto;height:auto">${FAV.has(a.id)?'★ 즐겨찾기됨':'☆ 즐겨찾기'}</button></div>`;
+  const d=$('#lb');if(!d.open)d.showModal();
+}
+$('#lbx').addEventListener('click',()=>$('#lb').close());
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
+$('#lb').addEventListener('close',()=>{const v=$('#lbm video');if(v)v.pause()});
 document.addEventListener('click',e=>{if(pageClick(e))e.stopPropagation()},true);
 function pageClick(e){
+  const vw=e.target.closest('[data-view]');if(vw&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openView(vw.dataset.view);return 1}
+  if(e.target.closest('#lb [data-sim]'))$('#lb').close();
   const sb=e.target.closest('#sBrands [data-go]');if(sb){go('all',sb.dataset);return 1}
   const pg=e.target.closest('#prGrp button');if(pg){document.querySelectorAll('#prGrp button').forEach(b=>b.setAttribute('aria-pressed',b===pg));prLimit=48;renderProducts();return 1}
   if(e.target.closest('#prMore')){prLimit+=48;renderProducts();return 1}

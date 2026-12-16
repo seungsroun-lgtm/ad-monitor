@@ -119,9 +119,69 @@ a.ph{display:block;color:inherit}
 button.reset{font:inherit;font-size:13px;min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;margin-left:8px}
 @media(max-width:600px){.cb .br{flex-direction:column;gap:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:9px}.copy{-webkit-line-clamp:3;font-size:13px}.bars .row{grid-template-columns:6.5em minmax(0,1fr) 3.6em}}
 @media(prefers-reduced-motion:no-preference){.ph img{transition:opacity .4s}.ph img[data-l]{opacity:0}}
+/* ---- 앱형 왼쪽 메뉴 + 상품별·카피 트렌드·문구 검색 ---- */
+body{padding-left:76px}
+.rail{position:fixed;left:0;top:0;bottom:0;width:76px;z-index:20;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0;border-right:1px solid var(--line);background:var(--bg)}
+.rail .mk{width:36px;height:36px;border-radius:50%;border:5px solid var(--g);margin-bottom:12px}
+.rail a{width:64px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:600}
+.rail a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail a:hover{background:var(--panel);color:var(--ink)}
+.rail a[aria-current=page]{background:var(--g2);color:var(--g)}
+.rail hr{width:36px;border:0;border-top:1px solid var(--line);margin:6px 0}
+@media(max-width:900px){body{padding-left:0;padding-bottom:64px}.rail{top:auto;right:0;width:auto;height:64px;flex-direction:row;justify-content:space-around;padding:4px;border-right:0;border-top:1px solid var(--line)}.rail .mk,.rail hr{display:none}.rail a{width:auto;flex:1;min-height:54px;font-size:10px}}
+.page{max-width:1320px;margin:0 auto;padding:clamp(20px,3vw,40px) max(2.2vw,16px)}
+.ph2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}.ph2 h1{font-size:clamp(24px,2.6vw,30px)}.ph2 p{margin:0;color:var(--mute);font-size:14px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
+.pc:hover{border-color:var(--g)}
+.pc .im{aspect-ratio:1;background:var(--panel);position:relative}.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .sub{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .ft{display:flex;justify-content:space-between;align-items:end;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.pc .ft small{display:block;font-size:11px;color:var(--mute)}.pc .ft b{font-size:18px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:5px;vertical-align:1px}
+.spark{width:92px;height:30px;overflow:visible}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--panel);gap:2px}
+.seg button{font:inherit;font-size:14px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0002}
+.pnav{display:inline-flex;align-items:center;gap:4px}.pnav button{font:inherit;width:36px;height:36px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--ink);font-size:18px}.pnav button:disabled{opacity:.3;cursor:default}
+.pnav span{min-width:220px;text-align:center;padding:7px 12px;border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums;font-size:15px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:980px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;min-height:320px;padding:18px;line-height:1.15}
+.cloud button{font:inherit;border:0;background:none;cursor:pointer;padding:1px 2px;border-radius:4px;color:color-mix(in srgb,var(--g) var(--o),var(--mute));font-weight:700;letter-spacing:-.02em}
+.cloud button:hover,.cloud button[aria-pressed=true]{background:var(--g2)}
+.kt{width:100%;border-collapse:collapse;font-size:14px}.kt th{font-weight:600;color:var(--mute);font-size:12px;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.kt td{padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.kt tr.on td{background:var(--g2)}.kt td.n,.kt th.n{text-align:right}
+.kt input{width:18px;height:18px;accent-color:var(--g);vertical-align:-3px}
+.kwrap{max-height:520px;overflow:auto}
+.up{color:light-dark(#0b7a3b,#5fd38b)}.dn{color:var(--mute)}
+.sbox{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 16px;border:2px solid color-mix(in srgb,var(--g) 40%,var(--line));border-radius:14px;background:var(--bg)}
+.sbox input{flex:1;border:0;font:inherit;font-size:17px;min-height:44px;background:none;color:var(--ink);outline:none}
+.sbox button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--g);color:#fff;cursor:pointer}
+.sres{display:grid;gap:12px;margin-top:14px}
+.sr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.sr .im{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--panel);display:block;position:relative}.sr .im img{width:100%;height:100%;object-fit:cover}
+.sr .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px}.sr .hd b{font-size:15px}
+.sr .tx{font-size:14px;white-space:pre-line;margin-top:6px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-radius:2px}
+@media(max-width:600px){.sr{grid-template-columns:84px minmax(0,1fr);gap:10px}}
+.fchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--g2);margin:0 0 10px}.fchip button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--ink);width:26px;height:26px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
 </style>
 </head>
 <body>
+<nav class="rail" aria-label="메뉴"><span class="mk" aria-hidden="true"></span>
+  <a href="#all" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>광고 현황</a>
+  <a href="#products" data-r="products"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>광고 상품</a>
+  <a href="#trend" data-r="trend"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>카피 트렌드</a>
+  <a href="#search" data-r="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>문구 검색</a>
+  <hr>
+  <a href="#brands" data-r="brands"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>브랜드</a>
+</nav>
+<div id="homeTop">
 <header>
   <div class="bar"><span class="logo">AD MONITOR</span><div class="pills"><a class="pill" href="#brands">브랜드별 보기</a><a class="pill p" href="#long">장기 게재 광고</a></div></div>
   <div class="hero"><div class="hcard">
@@ -141,8 +201,53 @@ button.reset{font:inherit;font-size:13px;min-height:32px;padding:0 12px;border-r
       <h3 style="margin-top:26px">소재 유형</h3><div class="bars" id="fmtBars"></div></div>
   </div>
 </div></section>
+</div>
 
-<main class="band" style="padding-top:8px"><div class="wrap"><div class="layout"><div class="content">
+<section class="page" id="pProducts" hidden>
+  <div class="ph2"><h1>광고 중 상품</h1><p>같은 상품을 미는 광고를 묶었습니다. 상품을 누르면 그 상품의 광고만 모아 봅니다.</p></div>
+  <div class="trow">
+    <div class="seg" id="prGrp"></div>
+    <select id="prSort" aria-label="정렬"><option value="live">게재 중 광고 많은 순</option><option value="all">누적 광고 많은 순</option><option value="new">최근 시작 순</option></select>
+    <select id="prDest" aria-label="판매처"><option value="">모든 판매처</option></select>
+    <input type="search" id="prQ" placeholder="상품명 검색" style="flex:1 1 200px">
+  </div>
+  <p class="prog" id="prCount"></p>
+  <div class="pgrid" id="prGrid"></div>
+  <p style="text-align:center"><button class="reset" id="prMore" hidden>더 보기</button></p>
+  <p class="note">상품명은 광고의 제목·링크 문구에서 앞쪽 [대괄호] 표기를 빼고 묶었습니다. 제목이 템플릿({{product.name}})인 카탈로그 광고는 상품을 알 수 없어 빠집니다. 그래프는 최근 12주 동안 주별로 게재 중이던 광고 수입니다.</p>
+</section>
+
+<section class="page" id="pTrend" hidden>
+  <div class="ph2"><h1>카피 트렌드</h1><p>광고 문구에 자주 쓰인 단어와 그 변화를 봅니다.</p></div>
+  <div class="panel">
+    <div class="trow" style="margin-top:0">
+      <div class="seg" id="tMode"><button data-m="d">일간</button><button data-m="w">주간</button><button data-m="m" aria-pressed="true">월간</button></div>
+      <div class="pnav"><button id="tPrev" aria-label="이전 기간">‹</button><span id="tRange"></span><button id="tNext" aria-label="다음 기간">›</button></div>
+      <select id="tGrp" aria-label="대상"><option value="comp">경쟁 브랜드(등록)</option><option value="kw">키워드 발견 계정</option><option value="own">제로이드</option><option value="">전체</option></select>
+      <label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="tNoBrand" checked style="width:18px;height:18px">브랜드명 빼기</label>
+      <button class="reset" id="tClear">선택 해제</button>
+    </div>
+    <div class="tgrid">
+      <div class="cloud" id="tCloud" aria-label="자주 쓰인 단어"></div>
+      <div><div class="ph2" style="justify-content:space-between"><h3>카피 키워드 목록</h3><p id="tSel"></p></div>
+        <div class="kwrap"><table class="kt"><thead><tr><th></th><th>순위</th><th>키워드</th><th class="n">광고 수</th><th class="n">비율</th><th class="n">이전 기간 대비</th></tr></thead><tbody id="tBody"></tbody></table></div></div>
+    </div>
+    <p class="note" id="tNote"></p>
+  </div>
+  <div class="grp"><h3 id="tAdsT">선택한 키워드가 들어간 광고</h3><span class="mute small" id="tAdsN"></span></div>
+  <div id="tAds"></div>
+</section>
+
+<section class="page" id="pSearch" hidden>
+  <div class="ph2"><h1>문구 검색</h1><p>광고 문구·제목에서 표현을 찾아 실제 쓰인 맥락과 함께 봅니다.</p></div>
+  <form class="sbox" id="sForm"><span aria-hidden="true" style="color:var(--g)">⌕</span><input type="search" id="sQ" placeholder="예: 절대 놓치지 마세요, 1+1, 세라마이드" aria-label="검색어"><button>검색</button></form>
+  <div class="trow"><select id="sGrp" aria-label="대상"><option value="">전체 계정</option><option value="comp">경쟁 브랜드(등록)</option><option value="kw">키워드 발견 계정</option><option value="own">제로이드</option></select><select id="sLive" aria-label="게재 상태"><option value="">지난 광고 포함</option><option value="on">현재 게재 중만</option></select><span class="mute small">자주 쓰인 단어:</span><span class="chips" id="sSug"></span></div>
+  <p class="prog" id="sCount"></p><div class="chips" id="sBrands"></div>
+  <div class="sres" id="sRes"></div>
+  <p class="note">메타 광고 라이브러리에서 가져온 광고 문구만 검색합니다. 영상 속 대사는 수집하지 않아 검색되지 않습니다.</p>
+</section>
+
+<main class="band" id="pMain" style="padding-top:8px"><div class="wrap"><div class="layout"><div class="content">
   <div id="vAds">
     <p id="viewDesc" class="mute" style="margin:18px 0 0"></p>
     <div id="oyIns" class="oyins" hidden><h3 id="oyInsT"></h3><ol id="oyInsL"></ol></div>
@@ -166,6 +271,7 @@ button.reset{font:inherit;font-size:13px;min-height:32px;padding:0 12px;border-r
       <span class="mute small">직접 입력</span><input type="number" id="dMin" min="0" placeholder="최소" aria-label="최소 게재일" style="width:80px;font:inherit;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"><span class="sep">~</span><input type="number" id="dMax" min="0" placeholder="최대" aria-label="최대 게재일" style="width:80px;font:inherit;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"><span class="mute small">일</span>
     </div>
     <div class="chips" id="grpChips"></div>
+    <div class="fchip" id="prodChip" hidden><span></span><button id="prodX" aria-label="상품 필터 해제">✕</button></div>
     <p class="prog"><span id="count"></span><button class="reset" id="reset">필터 초기화</button></p>
     <div id="ads"></div>
   </div>
@@ -193,7 +299,7 @@ function kpis(){
   const k=[['Brands','모니터링 브랜드',s.n_comp_brands+'개','data-go="brands"'],['Live Ads','게재 중인 경쟁사 광고',s.n_comp_ads.toLocaleString()+'개','data-go="all"'],['Long-running','30일 이상 켜둔 광고',s.n_long.toLocaleString()+'개','data-go="long"'],['Top Appeal',`가장 많이 쓰는 소구점 (${top.brands}/${top.of})`,top.k,`data-go="all" data-appeal="${esc(top.k)}"`],['Longest',`최장 게재 · ${mx.brand?bmap[mx.brand].name:'-'}`,mx.days+'일',`data-go="all" data-brand="${esc(mx.brand||'')}"`]];
   $('#kpis').innerHTML=k.map(([e,l,v,g],i)=>`<button class="kpi" ${g}><small>${e}</small><em>${esc(l)}</em><b${i===3?' class="t"':''}>${esc(v)}</b></button>`).join('');
   const t=new Date(s.collected_at);
-  $('#stamp').textContent=`메타 광고 라이브러리 · 대한민국 · 게재 중 광고 · ${t.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준 · 매일 오전 8시 갱신`;
+  $('#stamp').textContent=`메타 광고 라이브러리 · 대한민국 · 게재 중 광고 · ${t.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준 · 매일 아침 갱신`;
 }
 function insight(){
   if(INS&&INS.headline)$('#headline').textContent=INS.headline;
@@ -231,13 +337,14 @@ function filtered(){
   let [mn,mx]=($('#fDur').value||'-').split('-');const im=$('#dMin').value,ix=$('#dMax').value;
   if(im!=='')mn=im;if(ix!=='')mx=ix;mn=mn===''?-1:+mn;mx=mx===''?1e9:+mx;
   const lv=$('#fLive').value;
-  let r=D.ads.filter(a=>(!lv||(lv==='past')===isPast(a))&&(!df||a.start>=df)&&(!dt||a.start<=dt)&&a.days>=mn&&a.days<=mx&&(VF[view]||VF.all)(a)&&(!fb||a.brand===fb)&&(grp==='전체'||bmap[a.brand].group===grp)&&(!fa||a.appeals.includes(fa))&&(!ff||a.creative.includes(ff))&&(!q||(a.body+' '+a.title+' '+a.link_desc).toLowerCase().includes(q)));
+  let r=D.ads.filter(a=>(!lv||(lv==='past')===isPast(a))&&(!df||a.start>=df)&&(!dt||a.start<=dt)&&a.days>=mn&&a.days<=mx&&(VF[view]||VF.all)(a)&&(!fb||a.brand===fb)&&(grp==='전체'||bmap[a.brand].group===grp)&&(!PROD||pkey(a)===PROD)&&(!fa||a.appeals.includes(fa))&&(!ff||a.creative.includes(ff))&&(!q||(a.body+' '+a.title+' '+a.link_desc).toLowerCase().includes(q)));
   const so=$('#fSort').value;
   r.sort(so==='new'?(x,y)=>x.days-y.days:so==='var'?(x,y)=>y.variants-x.variants||y.days-x.days:(x,y)=>y.days-x.days);
   return r;
 }
 function renderAds(){
   const r=filtered();
+  $('#prodChip').hidden=!PROD;if(PROD)$('#prodChip span').textContent='상품: '+((PRODS.get(PROD)||{}).name||'');
   const np=r.filter(isPast).length;$('#count').textContent=`광고 ${r.length.toLocaleString()}개`+(np?` (지난 광고 ${np.toLocaleString()}개 포함)`:'');
   if(!r.length){$('#ads').innerHTML=`<div class="empty">${view==='fav'&&!FAV.size?'아직 즐겨찾기한 광고가 없습니다. 마음에 드는 광고 이미지의 ☆를 눌러 보세요.':view==='oylive'?'지금 올영라이브 문구가 들어간 광고가 없습니다. 매일 아침 갱신 때 새로 찾아 채웁니다.':'조건에 맞는 광고가 없습니다. 필터를 줄여 보세요.'}</div>`;return}
   if(view==='long'&&$('#fSort').value==='days'){
@@ -266,13 +373,17 @@ function fan(){
 function go(v,f){
   grp='전체';document.querySelectorAll('#grpChips button.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==='전체'));
   $('#fBrand').value=f.brand||'';$('#fAppeal').value=f.appeal||'';$('#fFmt').value=f.fmt||'';$('#fQ').value='';
-  setRange(f.from||'',f.to||'');$('#fDur').value=f.dur||'';$('#dMin').value='';$('#dMax').value='';$('#fLive').value=f.live||'';
+  PROD=f.prod||'';setRange(f.from||'',f.to||'');$('#fDur').value=f.dur||'';$('#dMin').value='';$('#dMax').value='';$('#fLive').value=f.live||'';
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   route();
   if(!f.noScroll)jump();
 }
 function route(){
   const h=location.hash.slice(1);
+  const pg=PAGES[h];
+  document.querySelectorAll('.rail a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===(pg?h:h==='brands'?'brands':'home')?'page':'false'));
+  $('#homeTop').hidden=!!pg;$('#pMain').hidden=!!pg;Object.entries(PAGES).forEach(([k,s])=>$(s).hidden=k!==h);
+  if(pg){view=h;if(h==='products')renderProducts();else if(h==='trend')renderTrend();else renderSearch();return}
   view=(h in VF||h==='brands'||h==='map')?h:'all';
   if(h.startsWith('brand-')&&bmap[h.slice(6)])$('#fBrand').value=h.slice(6);
   document.querySelectorAll('nav.tabs a').forEach(a=>{a.setAttribute('aria-current',a.dataset.v===view?'page':'false');if(a.dataset.v===view&&innerWidth<=900)a.scrollIntoView({inline:'center',block:'nearest'});const f=VF[a.dataset.v];a.querySelector('.n').textContent=f?D.ads.filter(f).length:''});
@@ -296,13 +407,145 @@ async function loadImages(){
   const kwp=(async()=>{try{const r=await fetch('img/_kw.json');const m=r.ok?await r.json():{};for(const b of D.brands)if(/^p\d/.test(b.key))IMG[b.key]=m[b.key]||{};}catch(e){}tick();})();
   await Promise.all([kwp,...keys.map(async k=>{try{const r=await fetch('img/'+k+'.json');if(r.ok)IMG[k]=await r.json();else IMG[k]={}}catch(e){IMG[k]={}}tick();})]);
 }
+/* ===== 광고 상품 · 카피 트렌드 · 문구 검색 ===== */
+const PAGES={products:'#pProducts',trend:'#pTrend',search:'#pSearch'};
+let PROD='',PRODS=new Map(),prLimit=48,tMode='m',tOff=0,tSel=new Set();
+const GSEL={comp:a=>{const g=bmap[a.brand].group;return g!=='자사'&&!KWG.includes(g)},kw:a=>KWG.includes(bmap[a.brand].group),own:a=>bmap[a.brand].group==='자사'};
+const endOf=a=>isPast(a)?a.last_seen:D.summary.today;           // 광고가 마지막으로 게재 중이던 날
+const thumbOf=a=>IMG[a.brand]&&IMG[a.brand][a.id];
+const badTxt=t=>!t||t.includes('{{');
+function pname(a){
+  let t=!badTxt(a.title)?a.title:!badTxt(a.link_desc)&&a.link_desc.length<90?a.link_desc:'';
+  t=t.replace(/^\s*(\[[^\]]*\]\s*|【[^】]*】\s*)+/,'').replace(/\s+/g,' ').trim();
+  if(t.length<4||t.length>90)return'';
+  // 제목이 계정·브랜드 이름뿐이면 상품으로 보지 않음 (예: 'CellFusion C', '메디큐브 - Medicube')
+  const rest=String(bmap[a.brand].name).split(/[\s·()/]+/).filter(w=>w.length>=2).reduce((s,w)=>s.split(w).join(' '),t).replace(/[^0-9A-Za-z가-힣]+/g,' ').trim();
+  if(rest.length<2||(!/[가-힣]/.test(rest)&&rest.split(' ').length<=2))return'';
+  return t;
+}
+function pkey(a){if(a._pk!==undefined)return a._pk;const m=(a.link||'').match(/goodsNo=([A-Z0-9]+)/i);const n=pname(a);return a._pk=m?'g:'+m[1]:n?'n:'+n.toLowerCase().replace(/[^0-9a-z가-힣]/g,''):''}
+function buildProducts(){
+  PRODS=new Map();
+  for(const a of D.ads){const k=pkey(a);if(!k)continue;let p=PRODS.get(k);if(!p){p={key:k,name:pname(a)||a.title,ads:[],brands:new Set(),dests:new Set()};PRODS.set(k,p)}p.ads.push(a);p.brands.add(a.brand);p.dests.add(a.dest)}
+  for(const p of PRODS.values()){p.live=p.ads.filter(a=>!isPast(a)).length;p.last=p.ads.reduce((m,a)=>a.start>m?a.start:m,'');p.rep=[...p.ads].sort((x,y)=>(!!thumbOf(y))-(!!thumbOf(x))||y.days-x.days)[0]}
+  const ds=[...new Set(D.ads.map(a=>a.dest))].sort();$('#prDest').innerHTML='<option value="">모든 판매처</option>'+ds.map(d=>`<option>${esc(d)}</option>`).join('');
+  const gs=[['','전체'],['comp','경쟁 브랜드'],['kw','키워드 발견 계정'],['own','제로이드']];
+  $('#prGrp').innerHTML=gs.map(([v,l],i)=>`<button data-pg="${v}" aria-pressed="${i===0}">${l}</button>`).join('');
+}
+function weekly(ads){ // 최근 12주, 주별로 게재 중이던 광고 수
+  const td=new Date(D.summary.today),out=[];
+  for(let w=11;w>=0;w--){const e=new Date(td-w*7*864e5),s=new Date(e-6*864e5),S=s.toISOString().slice(0,10),E=e.toISOString().slice(0,10);out.push({S,E,n:ads.filter(a=>a.start<=E&&endOf(a)>=S).length})}
+  return out;
+}
+function spark(ws){
+  const W=92,H=30,mx=Math.max(1,...ws.map(w=>w.n)),x=i=>i*(W/(ws.length-1)),y=n=>H-2-(n/mx)*(H-6);
+  const pts=ws.map((w,i)=>`${x(i).toFixed(1)},${y(w.n).toFixed(1)}`).join(' ');
+  const tip=ws.map(w=>`${w.S.slice(5)}~${w.E.slice(5)}: ${w.n}개`).join('\n');
+  return`<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 12주 게재 광고 수"><title>${esc(tip)}</title><polygon points="0,${H} ${pts} ${W},${H}" fill="color-mix(in srgb,var(--g) 14%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--g)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+function renderProducts(){
+  if(!PRODS.size)buildProducts();
+  const g=($('#prGrp button[aria-pressed=true]')||{}).dataset?.pg||'',d=$('#prDest').value,q=$('#prQ').value.trim().toLowerCase(),so=$('#prSort').value;
+  let r=[...PRODS.values()].filter(p=>(!g||p.ads.some(GSEL[g]))&&(!d||p.dests.has(d))&&(!q||p.name.toLowerCase().includes(q)||[...p.brands].some(b=>bmap[b].name.toLowerCase().includes(q))));
+  r.sort(so==='all'?(a,b)=>b.ads.length-a.ads.length||b.live-a.live:so==='new'?(a,b)=>b.last.localeCompare(a.last):(a,b)=>b.live-a.live||b.ads.length-a.ads.length);
+  $('#prCount').textContent=`상품 ${r.length.toLocaleString()}개 · 광고 ${r.reduce((s,p)=>s+p.ads.length,0).toLocaleString()}개`;
+  $('#prGrid').innerHTML=r.slice(0,prLimit).map(p=>{const a=p.rep,src=thumbOf(a),bn=[...p.brands].map(b=>bmap[b].name);
+    return`<button class="pc" data-go="all" data-prod="${esc(p.key)}" title="${esc(p.name)}"><div class="im">${src?`<img alt="" src="${src}" loading="lazy">`:'<div class="none" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px">이미지 없음</div>'}</div>
+    <div class="tx"><span class="nm">${esc(p.name)}</span><span class="sub">${esc(bn.slice(0,2).join(', '))}${bn.length>2?' 외 '+(bn.length-2):''} · ${esc([...p.dests].join(', '))}</span>
+    <div class="ft"><span><small>게재 중 광고</small><b><span class="dot" ${p.live?'':'style="background:var(--mute)"'}></span>${p.live}</b><small>누적 ${p.ads.length}개</small></span>${spark(weekly(p.ads))}</div></div></button>`}).join('')||'<div class="empty">조건에 맞는 상품이 없습니다.</div>';
+  $('#prMore').hidden=r.length<=prLimit;
+}
+/* 카피 트렌드: 광고 문구를 단어로 나눠, 기간 안에 게재 중이던 광고 중 그 단어가 들어간 광고 수를 셉니다 */
+const STOP=new Set('있는 있습니다 합니다 하는 하세요 위한 위해 지금 바로 함께 모든 정말 너무 이제 더욱 그리고 하고 에서 으로 입니다 있어요 해요 드려요 드립니다 만나보세요 확인하세요 확인 구매 클릭 링크 자세히 보기 the and for with you your our this that 사용 제품 피부 우리 이번 오늘 매일 가장 다양한 통해 대한 하나 그냥 진짜 같은 보세요 만나 고객 브랜드 공식 지금바로 해보세요 있도록 되는 없이 없는 하면 해서 때문에 그래서 이렇게 어떻게 무엇 정도 하루 아직 많은 모두 직접 바로가기 받아보세요 경험해보세요 있을 할인된 판매 상품 구매하기 shop now more www com https http ml mg kg in on of to it is at by be up an or'.split(' '));
+const JOS=/(으로|에서|에게|까지|부터|처럼|보다|이랑|하고|이에요|예요|에요|입니다|합니다|해요|이다|은|는|이|가|을|를|에|의|로|와|과|도|만)$/;
+let BRTOK=null;
+function toks(a){
+  if(a._tk)return a._tk;const s=new Set(),txt=[a.body,a.title].filter(t=>!badTxt(t)).join(' ');
+  for(let w of txt.match(/\d+\+\d+|\d+%|[가-힣]+|[A-Za-z][A-Za-z0-9]+/g)||[]){
+    if(/^[가-힣]+$/.test(w)){const m=w.match(JOS);if(m&&w.length-m[0].length>=2)w=w.slice(0,-m[0].length)}else if(/^[A-Za-z]/.test(w))w=w.toUpperCase();
+    if(w.length<2||/^\d+$/.test(w)||STOP.has(w.toLowerCase()))continue;s.add(w)}
+  return a._tk=s;
+}
+function period(off){
+  const td=new Date(D.summary.today+'T00:00:00Z');let s,e;
+  if(tMode==='d'){s=new Date(td-off*864e5);e=s}
+  else if(tMode==='w'){const dow=(td.getUTCDay()+6)%7;s=new Date(td-(dow+7*off)*864e5);e=new Date(+s+6*864e5)}
+  else{s=new Date(Date.UTC(td.getUTCFullYear(),td.getUTCMonth()-off,1));e=new Date(Date.UTC(td.getUTCFullYear(),td.getUTCMonth()-off+1,0))}
+  const f=d=>d.toISOString().slice(0,10),E=f(e)>D.summary.today?D.summary.today:f(e);return{S:f(s),E}
+}
+function trendCounts(off){
+  const {S,E}=period(off),g=$('#tGrp').value,nb=$('#tNoBrand').checked;
+  if(!BRTOK){BRTOK=new Set();D.brands.forEach(b=>String(b.name).split(/[\s·()/]+/).forEach(w=>{if(w.length>=2){BRTOK.add(w);BRTOK.add(w.toUpperCase())}}))}
+  const ads=D.ads.filter(a=>a.start<=E&&endOf(a)>=S&&(!g||GSEL[g](a))),c=new Map();
+  for(const a of ads)for(const w of toks(a))if(!nb||!BRTOK.has(w))c.set(w,(c.get(w)||0)+1);
+  return{S,E,ads,c};
+}
+function renderTrend(){
+  document.querySelectorAll('#tMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===tMode));
+  const cur=trendCounts(tOff),prev=trendCounts(tOff+1),N=cur.ads.length;
+  $('#tRange').textContent=cur.S===cur.E?cur.S.replaceAll('-','. '):`${cur.S.replaceAll('-','. ')} ~ ${cur.E.replaceAll('-','. ')}`;
+  $('#tNext').disabled=tOff===0;$('#tPrev').disabled=cur.S<=D.ads.reduce((m,a)=>a.start<m?a.start:m,'9999');
+  const top=[...cur.c].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,60);
+  if(!top.length){$('#tCloud').innerHTML='<p class="mute">이 기간에 게재 중이던 광고가 없거나 반복된 단어가 없습니다.</p>';$('#tBody').innerHTML='';}
+  else{
+    const mx=top[0][1],hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+    const cloud=top.slice(0,50).map(([w,n],i)=>({w,n,i})).sort((a,b)=>hash(a.w)-hash(b.w));
+    $('#tCloud').innerHTML=cloud.map(({w,n,i})=>`<button data-kw="${esc(w)}" aria-pressed="${tSel.has(w)}" style="font-size:${(13+Math.pow(n/mx,.65)*38).toFixed(0)}px;--o:${Math.max(28,100-i*1.6).toFixed(0)}%" title="${esc(w)}: 광고 ${n}개">${esc(w)}</button>`).join('');
+    $('#tBody').innerHTML=top.slice(0,40).map(([w,n],i)=>{const p=prev.c.get(w)||0,d=n-p;
+      return`<tr class="${tSel.has(w)?'on':''}"><td><input type="checkbox" data-kw="${esc(w)}" ${tSel.has(w)?'checked':''} aria-label="${esc(w)} 선택"></td><td>${i+1}</td><td><b>${esc(w)}</b></td><td class="n">${n}</td><td class="n">${Math.round(100*n/N)}%</td><td class="n">${p===0?'<span class="up">신규</span>':d>0?`<span class="up">▲ ${d}</span>`:d<0?`<span class="dn">▼ ${-d}</span>`:'<span class="dn">–</span>'}</td></tr>`}).join('');
+  }
+  $('#tSel').textContent=tSel.size?`${tSel.size}개 선택됨`:'키워드를 눌러 광고를 보세요';
+  $('#tNote').textContent=`이 기간에 게재 중이던 광고 ${N.toLocaleString()}개 기준. 광고 수 = 그 단어가 문구·제목에 들어간 광고 수(한 광고에서 여러 번 나와도 1개). 이전 기간 대비는 바로 앞 ${tMode==='d'?'날':tMode==='w'?'주':'달'}과 비교한 차이입니다${tOff===0&&tMode!=='d'?'(이번 기간은 마지막 수집일까지만 집계)':''}. 광고는 수집을 시작한 뒤부터 쌓였으니 오래된 기간일수록 적게 잡힙니다. 메타 광고만 수집해 다른 SNS는 포함되지 않습니다.`;
+  const sel=[...tSel],hit=sel.length?cur.ads.filter(a=>sel.every(w=>toks(a).has(w))).sort((x,y)=>y.days-x.days):[];
+  $('#tAdsT').textContent=sel.length?`'${sel.join("' + '")}'가 들어간 광고`:'선택한 키워드가 들어간 광고';
+  $('#tAdsN').textContent=sel.length?`${hit.length}개${hit.length>40?' 중 40개 표시':''}`:'';
+  $('#tAds').innerHTML=sel.length?(hit.length?`<div class="grid">${hit.slice(0,40).map(card).join('')}</div>`:'<div class="empty">선택한 단어가 모두 들어간 광고가 없습니다.</div>'):'';
+  if(sel.length)hl('#tAds .copy',sel);
+}
+function hl(sel,words){const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');document.querySelectorAll(sel).forEach(el=>{el.innerHTML=el.innerHTML.replace(/(^|>)([^<]+)/g,(m,a,t)=>a+t.replace(re,'<mark>$1</mark>'))})}
+function renderSearch(){
+  const q=$('#sQ').value.trim(),g=$('#sGrp').value,lv=$('#sLive').value;
+  if(!$('#sSug').childElementCount){const c=trendCounts(0);$('#sSug').innerHTML=[...c.c].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([w])=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join('')}
+  if(!q){$('#sCount').textContent='검색어를 입력하세요. 띄어쓰기로 여러 단어를 넣으면 모두 들어간 광고를 찾습니다.';$('#sBrands').innerHTML='';$('#sRes').innerHTML='';return}
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean),phrase=q.toLowerCase();
+  const r=D.ads.filter(a=>(!g||GSEL[g](a))&&(!lv||!isPast(a))).map(a=>{const t=[a.body,a.title,a.link_desc].filter(x=>!badTxt(x)).join('\n'),lt=t.toLowerCase();return{a,t,ok:words.every(w=>lt.includes(w)),ex:lt.includes(phrase)}}).filter(x=>x.ok).sort((x,y)=>y.ex-x.ex||(isPast(x.a)-isPast(y.a))||y.a.days-x.a.days);
+  const bc=new Map();r.forEach(x=>bc.set(x.a.brand,(bc.get(x.a.brand)||0)+1));
+  $('#sCount').textContent=`광고 ${r.length.toLocaleString()}개 · 브랜드 ${bc.size}곳${r.length>60?' (60개까지 표시)':''}`;
+  $('#sBrands').innerHTML=[...bc].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([b,n])=>`<button class="chip" data-go="all" data-brand="${esc(b)}">${esc(bmap[b].name)} ${n}</button>`).join('');
+  const re=new RegExp('('+[phrase,...words].map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  $('#sRes').innerHTML=r.slice(0,60).map(({a,t})=>{const src=thumbOf(a),b=bmap[a.brand],i=t.toLowerCase().indexOf(words[0]),st=Math.max(0,i-80);
+    const snip=(st?'…':'')+t.slice(st,st+320)+(t.length>st+320?'…':'');
+    return`<article class="sr"><a class="im" href="${safeUrl(a.url)}" target="_blank" rel="noopener" title="광고 라이브러리에서 원본 보기">${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy">`:''}${a.has_video||a.format==='영상'?'<span class="play"></span>':''}</a>
+    <div><div class="hd"><b>${esc(b.name)}</b><span class="mute">${esc(a.start)} 시작 · ${isPast(a)?'종료·미확인':a.days+'일째 게재'} · ${esc(a.format)}</span>${a.oy.filter(x=>OYK.includes(x)).map(x=>`<span class="tag oyt${x==='오특'?' ot':x==='올영라이브'?' lv':''}">${esc(x)}</span>`).join('')}</div>
+    <div class="tx">${esc(snip).replace(re,'<mark>$1</mark>')}</div>
+    <div class="foot" style="margin-top:8px"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</span><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">라이브러리에서 보기</a></div></div></article>`}).join('')||'<div class="empty">검색 결과가 없습니다. 단어를 줄이거나 다른 표현으로 찾아 보세요.</div>';
+}
+document.addEventListener('click',e=>{if(pageClick(e))e.stopPropagation()},true);
+function pageClick(e){
+  const sb=e.target.closest('#sBrands [data-go]');if(sb){go('all',sb.dataset);return 1}
+  const pg=e.target.closest('#prGrp button');if(pg){document.querySelectorAll('#prGrp button').forEach(b=>b.setAttribute('aria-pressed',b===pg));prLimit=48;renderProducts();return 1}
+  if(e.target.closest('#prMore')){prLimit+=48;renderProducts();return 1}
+  if(e.target.closest('#prodX')){PROD='';renderAds();return 1}
+  const tm=e.target.closest('#tMode button');if(tm){tMode=tm.dataset.m;tOff=0;renderTrend();return 1}
+  if(e.target.closest('#tPrev')){tOff++;renderTrend();return 1}
+  if(e.target.closest('#tNext')){tOff=Math.max(0,tOff-1);renderTrend();return 1}
+  if(e.target.closest('#tClear')){tSel.clear();renderTrend();return 1}
+  const kw=e.target.closest('[data-kw]');if(kw){const w=kw.dataset.kw;tSel.has(w)?tSel.delete(w):tSel.add(w);renderTrend();if(kw.tagName==='BUTTON')document.querySelector('#tAdsT').scrollIntoView({behavior:'smooth',block:'start'});return 1}
+  const sq=e.target.closest('[data-sq]');if(sq){$('#sQ').value=sq.dataset.sq;renderSearch();return 1}
+}
+['#prSort','#prDest'].forEach(s=>$(s).addEventListener('change',()=>{prLimit=48;renderProducts()}));
+$('#prQ').addEventListener('input',()=>{prLimit=48;renderProducts()});
+['#tGrp','#tNoBrand'].forEach(s=>$(s).addEventListener('change',()=>{tSel.clear();renderTrend()}));
+$('#sForm').addEventListener('submit',e=>{e.preventDefault();renderSearch()});
+let sT;$('#sQ').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(renderSearch,250)});
+['#sGrp','#sLive'].forEach(s=>$(s).addEventListener('change',renderSearch));
 document.addEventListener('click',e=>{
   const c=e.target.closest('button.chip');if(c){grp=c.dataset.g;document.querySelectorAll('button.chip:not(.oy)').forEach(b=>b.setAttribute('aria-pressed',b===c));renderAds();return}
   const m=e.target.closest('button.more');if(m){const cp=m.previousElementSibling;cp.classList.toggle('open');m.textContent=cp.classList.contains('open')?'접기':'더 보기';return}
   const st=e.target.closest('button.star');if(st){const id=st.dataset.fav;FAV.has(id)?FAV.delete(id):FAV.add(id);saveFav();st.setAttribute('aria-pressed',FAV.has(id));st.textContent=FAV.has(id)?'★':'☆';const n=document.querySelector('nav.tabs a[data-v=fav] .n');if(n)n.textContent=FAV.size;if(view==='fav')renderAds();return}
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset);return}
   if(e.target.closest('#reset')){go(view,{noScroll:1});return}
-  const h=e.target.closest('a[href^="#"]');if(h&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const v=h.getAttribute('href').slice(1);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);route();jump();return}
+  const h=e.target.closest('a[href^="#"]');if(h&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const v=h.getAttribute('href').slice(1);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);route();if(h.closest('.rail'))scrollTo(0,0);else jump();return}
 });
 const SAVE=/github\.io$|localhost/.test(location.hostname);
 function isPast(a){return !!(a.last_seen&&D.summary.today&&a.last_seen<D.summary.today)}
@@ -321,7 +564,7 @@ $('#fDur').addEventListener('change',()=>{$('#dMin').value='';$('#dMax').value='
 markQd();
 $('#fQ').addEventListener('input',renderAds);
 addEventListener('hashchange',route);
-function jump(){const n=document.querySelector('.layout');if(!n)return;const y=n.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function jump(){if(PAGES[location.hash.slice(1)]){scrollTo(0,0);return}const n=document.querySelector('.layout');if(!n)return;const y=n.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 (async()=>{
   try{const r=await fetch('data/ads.json');D=await r.json();}catch(e){$('#headline').textContent='데이터를 불러오지 못했습니다';return}
   try{const r=await fetch('data/insights.json');if(r.ok)INS=await r.json();}catch(e){}

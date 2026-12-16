@@ -35,18 +35,29 @@ function thumb(s) {
   const done = new Set(sameDay ? prev.done || [] : []);
   const { execFileSync } = require('child_process');
   const save = () => fs.writeFileSync(outFile, JSON.stringify({ collected_at: sameDay ? prev.collected_at : new Date().toISOString(), updated_at: new Date().toISOString(), long_cutoff: longCut, log, done: [...done], ads: out }));
+  // 회차 나눠 수집: MAX_ITEMS = 이번 실행에서 검색할 최대 항목 수(키워드·브랜드). 남은 항목은 다음 회차가 이어받음(done 목록).
+  // 요청 한도에 걸리면(rl) 재시도하지 않고 이번 회차를 바로 끝냄 — 더 요청하면 차단이 길어지기 때문.
+  const MAX_ITEMS = +process.env.MAX_ITEMS || Infinity;
+  let items = 0, stop = false, fails = 0;
+  const budget = () => !stop && items < MAX_ITEMS;
+  const noteFail = ok => { if (ok) fails = 0; else if (rl || ++fails >= 2) { stop = true; log.push('회차 중단: ' + (rl ? '요청 한도' : '연속 실패') + ' — 남은 항목은 다음 회차에'); } };
   async function load(u, mustHave) {
-    for (let attempt = 0; attempt < (mustHave ? 3 : 1); attempt++) {
+    for (let attempt = 0; attempt < (mustHave ? 2 : 1); attempt++) {
+      let f = null;
       try {
         rl = false;
-        await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        const resp = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        // 403 등 거부 응답: 차단으로 보고 재시도 없이 실패 처리(우회하지 않음)
+        if (!resp || resp.status() >= 400) { rl = true; log.push('HTTP ' + (resp ? resp.status() : '응답 없음') + ' ' + u.slice(-40)); return null; }
         await p.waitForTimeout(9000);
-        const html = await p.content(); const f = [];
+        const html = await p.content(); f = [];
         for (const m of html.matchAll(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/g))
           if (m[1].includes('ad_archive_id')) { try { walk(JSON.parse(m[1]), f); } catch (e) {} }
-        if (f.length || (!rl && !mustHave)) return f;
+        if (f.length) return f;
       } catch (e) { log.push('err ' + e.message.slice(0, 80)); }
-      if (mustHave && attempt < 2) { log.push('retry ' + u.slice(-40)); await sleep(90000 * (attempt + 1)); }
+      if (rl) return null;                                   // 요청 한도: 바로 실패
+      if (mustHave && attempt < 1) { log.push('retry ' + u.slice(-40)); await sleep(90000); continue; }
+      if (f) return f;                                       // 정상 응답인데 두 번 다 0개 → 실제로 광고 없음
     }
     return null;
   }
@@ -56,6 +67,8 @@ function thumb(s) {
   const isBeauty = a => (a.snapshot.page_categories || []).some(c => /beauty|cosmetic|skin|health|personal care|뷰티|화장품/i.test(c));
   for (const kw of (only.length ? [] : kws)) {
     if (done.has('kw:' + kw)) continue;
+    if (!budget()) break;
+    items++;
     const f = await load(`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&q=${encodeURIComponent(kw.split('|')[0])}&search_type=keyword_unordered&media_type=${kw.split('|')[1] || 'all'}`, true);
     let n = 0;
     for (const a of f || []) {
@@ -74,11 +87,14 @@ function thumb(s) {
     for (let i = log.length - 1; i >= 0; i--) if (log[i].startsWith('키워드 ' + kw + ':')) log.splice(i, 1);
     log.push(`키워드 ${kw}: ${f === null ? '실패' : n + '개 추가'}`); console.log(log[log.length - 1]);
     if (f !== null) done.add('kw:' + kw);
+    noteFail(f !== null);
     save();
-    await sleep(80000 + Math.random() * 30000);
+    if (budget()) await sleep(80000 + Math.random() * 30000);
   }
   for (const br of (process.env.KW_ONLY ? [] : brands)) {
     if (done.has(br.key)) continue;
+    if (!budget()) break;
+    items++;
     for (let i = out.length - 1; i >= 0; i--) if (out[i].brand === br.key) out.splice(i, 1);
     for (let i = log.length - 1; i >= 0; i--) if (log[i].startsWith(br.key + ':')) log.splice(i, 1);
     const seen = new Map(); let fail = 0;
@@ -87,7 +103,9 @@ function thumb(s) {
       if (f === null && !long) fail++;
       console.log(`  ${br.key} ${long ? 'long' : 'recent'}: ${f === null ? 'fail' : f.length + ' found, ' + f.filter(a => a.page_id === br.page_id).length + ' own, oldest ' + (f.length ? new Date(Math.min(...f.map(a => a.start_date)) * 1000).toISOString().slice(0, 10) : '-')}${rl ? ' (rate-limited)' : ''}`);
       for (const a of f || []) if (a.page_id === br.page_id && !seen.has(a.ad_archive_id)) seen.set(a.ad_archive_id, a);
-      await sleep(80000 + Math.random() * 30000);
+      if (!long) noteFail(f !== null);
+      if (budget()) await sleep(80000 + Math.random() * 30000);
+      if (stop) break;
     }
     log.push(`${br.key}: ${seen.size} ads${fail ? ' (' + fail + ' load failed)' : ''}`);
     console.log(log[log.length - 1]);

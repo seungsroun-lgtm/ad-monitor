@@ -160,6 +160,10 @@ body{padding-left:76px}
 .up{color:light-dark(#0b7a3b,#5fd38b)}.dn{color:var(--mute)}
 .sbox{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 16px;border:2px solid color-mix(in srgb,var(--g) 40%,var(--line));border-radius:14px;background:var(--bg)}
 .sbox input{flex:1;border:0;font:inherit;font-size:17px;min-height:44px;background:none;color:var(--ink);outline:none}
+.simbtn{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;min-height:30px;cursor:pointer}.simbtn:hover{border-color:var(--g);color:var(--g)}
+.ocr{margin-top:6px;font-size:13px;color:var(--mute);border-left:3px solid color-mix(in srgb,var(--g) 35%,var(--line));padding-left:8px}.ocr b{color:var(--ink);font-weight:700}
+.simtop{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;margin:8px 0 18px}.simtop img{width:100%;border-radius:12px;border:2px solid var(--g)}@media(max-width:700px){.simtop{grid-template-columns:1fr}.simtop img{max-width:200px}}
+.simsc{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
 .sbox button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--g);color:#fff;cursor:pointer}
 .sres{display:grid;gap:12px;margin-top:14px}
 .sr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
@@ -239,12 +243,20 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
 </section>
 
 <section class="page" id="pSearch" hidden>
-  <div class="ph2"><h1>문구 검색</h1><p>광고 문구·제목에서 표현을 찾아 실제 쓰인 맥락과 함께 봅니다.</p></div>
+  <div class="ph2"><h1>문구 검색</h1><p>광고 문구·제목과 이미지 속 글자에서 표현을 찾아 실제 쓰인 맥락과 함께 봅니다.</p></div>
   <form class="sbox" id="sForm"><span aria-hidden="true" style="color:var(--g)">⌕</span><input type="search" id="sQ" placeholder="예: 절대 놓치지 마세요, 1+1, 세라마이드" aria-label="검색어"><button>검색</button></form>
-  <div class="trow"><select id="sGrp" aria-label="대상"><option value="">전체 계정</option><option value="comp">경쟁 브랜드(등록)</option><option value="kw">키워드 발견 계정</option><option value="own">제로이드</option></select><select id="sLive" aria-label="게재 상태"><option value="">지난 광고 포함</option><option value="on">현재 게재 중만</option></select><span class="mute small">자주 쓰인 단어:</span><span class="chips" id="sSug"></span></div>
+  <div class="trow"><select id="sGrp" aria-label="대상"><option value="">전체 계정</option><option value="comp">경쟁 브랜드(등록)</option><option value="kw">키워드 발견 계정</option><option value="own">제로이드</option></select><select id="sLive" aria-label="게재 상태"><option value="">지난 광고 포함</option><option value="on">현재 게재 중만</option></select><label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="sOcr" checked style="width:18px;height:18px">이미지 속 글자 포함</label><span class="mute small">자주 쓰인 단어:</span><span class="chips" id="sSug"></span></div>
   <p class="prog" id="sCount"></p><div class="chips" id="sBrands"></div>
   <div class="sres" id="sRes"></div>
-  <p class="note">메타 광고 라이브러리에서 가져온 광고 문구만 검색합니다. 영상 속 대사는 수집하지 않아 검색되지 않습니다.</p>
+  <p class="note">메타 광고 라이브러리에서 가져온 광고 문구와, 광고 이미지(영상은 첫 화면)에서 자동으로 읽은 글자를 검색합니다. 이미지 글자는 자동 인식이라 오타·누락이 있을 수 있습니다. 영상 속 대사는 수집하지 않아 검색되지 않습니다.</p>
+</section>
+
+<section class="page" id="pSimilar" hidden>
+  <div class="ph2"><h1>유사 이미지</h1><p>고른 광고와 구도·색감이 비슷한 소재를 찾습니다. 결과의 '비슷한 이미지'를 누르면 계속 이어서 볼 수 있습니다.</p></div>
+  <div class="simtop" id="simTop"></div>
+  <div class="trow"><select id="simGrp" aria-label="대상"><option value="">전체 계정</option><option value="same">같은 브랜드만</option><option value="other">다른 브랜드만</option></select><select id="simLive" aria-label="게재 상태"><option value="">지난 광고 포함</option><option value="on">현재 게재 중만</option></select></div>
+  <div id="simRes"></div>
+  <p class="note">유사도는 이미지 축소본의 밝기 패턴과 영역별 색을 비교한 값입니다. 같은 소재의 변형·같은 모델·비슷한 배경이 위에 옵니다. 내용(제품·문구)까지 같다는 뜻은 아닙니다.</p>
 </section>
 
 <main class="band" id="pMain" style="padding-top:8px"><div class="wrap"><div class="layout"><div class="content">
@@ -256,7 +268,7 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
       <select id="fAppeal" aria-label="소구점"></select>
       <select id="fFmt" aria-label="소재 유형"></select>
       <select id="fSort" aria-label="정렬"><option value="days">게재 기간 긴 순</option><option value="new">최근 시작 순</option><option value="var">버전 많은 순</option></select>
-      <input type="search" id="fQ" placeholder="광고 문구 검색 (예: 세라마이드, 1+1)">
+      <input type="search" id="fQ" placeholder="광고 문구·이미지 글자 검색 (예: 세라마이드, 1+1)">
     </div>
     <div class="dates" id="dates">
       <span class="lb">등록일</span>
@@ -289,7 +301,7 @@ let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('adfav')||'[]'
 const saveFav=()=>{try{localStorage.setItem('adfav',JSON.stringify([...FAV]))}catch(e){}};
 const KWG=['키워드 발견 브랜드','올리브영 공식','큐레이션·매체 계정'];
 const VF={all:a=>true,fav:a=>FAV.has(a.id),zeroid:a=>bmap[a.brand].group==='자사',dermo:a=>bmap[a.brand].group==='더모코스메틱',oytop:a=>bmap[a.brand].group==='올리브영 상위',oysale:a=>a.oy.includes('올영세일'),otuk:a=>a.oy.includes('오특'),oylive:a=>a.oy.includes('올영라이브'),long:a=>a.days>=LONG,kwb:a=>KWG.includes(bmap[a.brand].group)};
-let D=null,INS=null,IMG={},view='all',grp='전체',oyt='전체',bmap={};const OYK=['오특','올영세일','올영라이브'];
+let OCR={},SIM={},D=null,INS=null,IMG={},view='all',grp='전체',oyt='전체',bmap={};const OYK=['오특','올영세일','올영라이브'];
 const LONG=30;
 
 function kpis(){
@@ -329,7 +341,7 @@ function card(a){
   <div class="cb"><div class="br"><button class="bn" data-go="all" data-brand="${esc(a.brand)}">${esc(b.name)}</button><span class="mute small">${esc(a.start)} 시작${isPast(a)?' · '+esc(a.last_seen.slice(5).replace('-','/'))+' 마지막 확인':''}</span></div>
   <div class="copy">${esc(a.body||a.title)}</div>${(a.body||'').length>90?'<button class="more">더 보기</button>':''}
   <div class="tags">${a.oy.filter(t=>OYK.includes(t)).map(t=>`<button class="tag oyt${t==='오특'?' ot':t==='올영라이브'?' lv':''}" data-go="${t==='오특'?'otuk':t==='올영라이브'?'oylive':'oysale'}">${esc(t)}</button>`).join('')}${a.appeals.map(t=>`<button class="tag" data-go="all" data-appeal="${esc(t)}">${esc(t)}</button>`).join('')}${a.creative.slice(1).map(t=>`<button class="tag c" data-go="all" data-fmt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-  <div class="foot"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}${ver}</span><span class="lk">${SAVE&&IMG[a.brand]&&IMG[a.brand][a.id]?`<a href="images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${vid?'영상 보기':'라이브러리에서 보기'}</a></span></div></div></article>`;
+  <div class="foot"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}${ver}</span><span class="lk">${SIM[a.id]?`<button class="simbtn" data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}${SAVE&&IMG[a.brand]&&IMG[a.brand][a.id]?`<a href="images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${vid?'영상 보기':'라이브러리에서 보기'}</a></span></div></div></article>`;
 }
 function filtered(){
   const fb=$('#fBrand').value,fa=$('#fAppeal').value,ff=$('#fFmt').value,q=$('#fQ').value.trim().toLowerCase();
@@ -337,7 +349,7 @@ function filtered(){
   let [mn,mx]=($('#fDur').value||'-').split('-');const im=$('#dMin').value,ix=$('#dMax').value;
   if(im!=='')mn=im;if(ix!=='')mx=ix;mn=mn===''?-1:+mn;mx=mx===''?1e9:+mx;
   const lv=$('#fLive').value;
-  let r=D.ads.filter(a=>(!lv||(lv==='past')===isPast(a))&&(!df||a.start>=df)&&(!dt||a.start<=dt)&&a.days>=mn&&a.days<=mx&&(VF[view]||VF.all)(a)&&(!fb||a.brand===fb)&&(grp==='전체'||bmap[a.brand].group===grp)&&(!PROD||pkey(a)===PROD)&&(!fa||a.appeals.includes(fa))&&(!ff||a.creative.includes(ff))&&(!q||(a.body+' '+a.title+' '+a.link_desc).toLowerCase().includes(q)));
+  let r=D.ads.filter(a=>(!lv||(lv==='past')===isPast(a))&&(!df||a.start>=df)&&(!dt||a.start<=dt)&&a.days>=mn&&a.days<=mx&&(VF[view]||VF.all)(a)&&(!fb||a.brand===fb)&&(grp==='전체'||bmap[a.brand].group===grp)&&(!PROD||pkey(a)===PROD)&&(!fa||a.appeals.includes(fa))&&(!ff||a.creative.includes(ff))&&(!q||(a.body+' '+a.title+' '+a.link_desc+' '+(OCR[a.id]||'')).toLowerCase().includes(q)));
   const so=$('#fSort').value;
   r.sort(so==='new'?(x,y)=>x.days-y.days:so==='var'?(x,y)=>y.variants-x.variants||y.days-x.days:(x,y)=>y.days-x.days);
   return r;
@@ -380,7 +392,9 @@ function go(v,f){
 }
 function route(){
   const h=location.hash.slice(1);
-  const pg=PAGES[h];
+  const pg=PAGES[h]||(h.startsWith('sim-')?'#pSimilar':null);
+  if(pg==='#pSimilar'){document.querySelectorAll('.rail a').forEach(a=>a.setAttribute('aria-current','false'));$('#homeTop').hidden=true;$('#pMain').hidden=true;Object.values(PAGES).forEach(s=>$(s).hidden=true);$('#pSimilar').hidden=false;view='sim';renderSimilar(h.slice(4));return}
+  $('#pSimilar').hidden=true;
   document.querySelectorAll('.rail a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===(pg?h:h==='brands'?'brands':'home')?'page':'false'));
   $('#homeTop').hidden=!!pg;$('#pMain').hidden=!!pg;Object.entries(PAGES).forEach(([k,s])=>$(s).hidden=k!==h);
   if(pg){view=h;if(h==='products')renderProducts();else if(h==='trend')renderTrend();else renderSearch();return}
@@ -507,18 +521,35 @@ function renderSearch(){
   const q=$('#sQ').value.trim(),g=$('#sGrp').value,lv=$('#sLive').value;
   if(!$('#sSug').childElementCount){const c=trendCounts(0);$('#sSug').innerHTML=[...c.c].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([w])=>`<button class="chip" data-sq="${esc(w)}">${esc(w)}</button>`).join('')}
   if(!q){$('#sCount').textContent='검색어를 입력하세요. 띄어쓰기로 여러 단어를 넣으면 모두 들어간 광고를 찾습니다.';$('#sBrands').innerHTML='';$('#sRes').innerHTML='';return}
-  const words=q.toLowerCase().split(/\s+/).filter(Boolean),phrase=q.toLowerCase();
-  const r=D.ads.filter(a=>(!g||GSEL[g](a))&&(!lv||!isPast(a))).map(a=>{const t=[a.body,a.title,a.link_desc].filter(x=>!badTxt(x)).join('\n'),lt=t.toLowerCase();return{a,t,ok:words.every(w=>lt.includes(w)),ex:lt.includes(phrase)}}).filter(x=>x.ok).sort((x,y)=>y.ex-x.ex||(isPast(x.a)-isPast(y.a))||y.a.days-x.a.days);
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean),phrase=q.toLowerCase(),useO=$('#sOcr').checked;
+  const r=D.ads.filter(a=>(!g||GSEL[g](a))&&(!lv||!isPast(a))).map(a=>{const t=[a.body,a.title,a.link_desc].filter(x=>!badTxt(x)).join('\n'),o=useO?(OCR[a.id]||''):'',lt=(t+'\n'+o).toLowerCase(),lo=o.toLowerCase(),lc=t.toLowerCase();return{a,t,o,inO:!!o&&words.some(w=>lo.includes(w)),onlyO:!words.every(w=>lc.includes(w)),ok:words.every(w=>lt.includes(w)),ex:lt.includes(phrase)}}).filter(x=>x.ok).sort((x,y)=>y.ex-x.ex||(x.onlyO-y.onlyO)||(isPast(x.a)-isPast(y.a))||y.a.days-x.a.days);
   const bc=new Map();r.forEach(x=>bc.set(x.a.brand,(bc.get(x.a.brand)||0)+1));
-  $('#sCount').textContent=`광고 ${r.length.toLocaleString()}개 · 브랜드 ${bc.size}곳${r.length>60?' (60개까지 표시)':''}`;
+  const no=r.filter(x=>x.onlyO).length;$('#sCount').textContent=`광고 ${r.length.toLocaleString()}개 · 브랜드 ${bc.size}곳${no?` · 이미지 글자에서만 찾은 광고 ${no}개`:''}${r.length>60?' (60개까지 표시)':''}`;
   $('#sBrands').innerHTML=[...bc].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([b,n])=>`<button class="chip" data-go="all" data-brand="${esc(b)}">${esc(bmap[b].name)} ${n}</button>`).join('');
   const re=new RegExp('('+[phrase,...words].map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
-  $('#sRes').innerHTML=r.slice(0,60).map(({a,t})=>{const src=thumbOf(a),b=bmap[a.brand],i=t.toLowerCase().indexOf(words[0]),st=Math.max(0,i-80);
+  $('#sRes').innerHTML=r.slice(0,60).map(({a,t,o,inO})=>{const src=thumbOf(a),b=bmap[a.brand],i=t.toLowerCase().indexOf(words[0]),st=Math.max(0,i-80);
     const snip=(st?'…':'')+t.slice(st,st+320)+(t.length>st+320?'…':'');
     return`<article class="sr"><a class="im" href="${safeUrl(a.url)}" target="_blank" rel="noopener" title="광고 라이브러리에서 원본 보기">${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy">`:''}${a.has_video||a.format==='영상'?'<span class="play"></span>':''}</a>
     <div><div class="hd"><b>${esc(b.name)}</b><span class="mute">${esc(a.start)} 시작 · ${isPast(a)?'종료·미확인':a.days+'일째 게재'} · ${esc(a.format)}</span>${a.oy.filter(x=>OYK.includes(x)).map(x=>`<span class="tag oyt${x==='오특'?' ot':x==='올영라이브'?' lv':''}">${esc(x)}</span>`).join('')}</div>
-    <div class="tx">${esc(snip).replace(re,'<mark>$1</mark>')}</div>
-    <div class="foot" style="margin-top:8px"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</span><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">라이브러리에서 보기</a></div></div></article>`}).join('')||'<div class="empty">검색 결과가 없습니다. 단어를 줄이거나 다른 표현으로 찾아 보세요.</div>';
+    <div class="tx">${esc(snip).replace(re,'<mark>$1</mark>')}</div>${inO?`<div class="ocr"><b>이미지 속 글자</b> ${esc(o.length>220?o.slice(0,220)+'…':o).replace(re,'<mark>$1</mark>')}</div>`:''}
+    <div class="foot" style="margin-top:8px"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</span><span class="lk">${SIM[a.id]?`<button class="simbtn" data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">라이브러리에서 보기</a></span></div></div></article>`}).join('')||'<div class="empty">검색 결과가 없습니다. 단어를 줄이거나 다른 표현으로 찾아 보세요.</div>';
+}
+/* 유사 이미지: data/sim.json = 광고ID → 밝기 패턴(dHash 64비트, 16진수 16자) + 4×4 영역 평균색(RGB 16개, 96자) */
+const POP=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4];
+function simDist(x,y){
+  let h=0;for(let i=0;i<16;i++)h+=POP[parseInt(x[i],16)^parseInt(y[i],16)];
+  let c=0;for(let i=16;i<112;i+=6){const d=[0,2,4].map(k=>parseInt(x.substr(i+k,2),16)-parseInt(y.substr(i+k,2),16));c+=Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2])/441.7}
+  return .5*h/64+.5*c/16;
+}
+function renderSimilar(id){
+  const byId=renderSimilar.m||(renderSimilar.m=new Map(D.ads.map(a=>[a.id,a])));
+  const a=byId.get(id),sig=SIM[id];
+  if(!a||!sig){$('#simTop').innerHTML='<div class="empty">이 광고는 이미지 비교 정보가 없습니다.</div>';$('#simRes').innerHTML='';return}
+  const b=bmap[a.brand],src=thumbOf(a);
+  $('#simTop').innerHTML=`<div>${src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}">`:''}</div><div><p class="mute small" style="margin:0 0 4px">기준 광고</p><h3 style="margin:0 0 6px">${esc(b.name)}</h3><p class="mute small" style="margin:0 0 8px">${esc(a.start)} 시작 · ${isPast(a)?'종료·미확인':a.days+'일째 게재'} · ${esc(a.format)}</p><div class="copy open">${esc(a.body||a.title)}</div>${OCR[a.id]?`<div class="ocr"><b>이미지 속 글자</b> ${esc(OCR[a.id])}</div>`:''}<p style="margin-top:10px"><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">라이브러리에서 보기</a></p></div>`;
+  const g=$('#simGrp').value,lv=$('#simLive').value;
+  const r=D.ads.filter(x=>x.id!==id&&SIM[x.id]&&(!lv||!isPast(x))&&(g!=='same'||x.brand===a.brand)&&(g!=='other'||x.brand!==a.brand)).map(x=>({x,d:simDist(sig,SIM[x.id])})).sort((p,q)=>p.d-q.d).slice(0,24);
+  $('#simRes').innerHTML=r.length?`<div class="grid">${r.map(({x,d})=>card(x).replace('<span class="fmt">',`<span class="simsc">유사도 ${Math.max(0,Math.round(100*(1-d)))}%</span><span class="fmt">`)).join('')}</div>`:'<div class="empty">조건에 맞는 광고가 없습니다.</div>';
 }
 document.addEventListener('click',e=>{if(pageClick(e))e.stopPropagation()},true);
 function pageClick(e){
@@ -531,6 +562,7 @@ function pageClick(e){
   if(e.target.closest('#tNext')){tOff=Math.max(0,tOff-1);renderTrend();return 1}
   if(e.target.closest('#tClear')){tSel.clear();renderTrend();return 1}
   const kw=e.target.closest('[data-kw]');if(kw){const w=kw.dataset.kw;tSel.has(w)?tSel.delete(w):tSel.add(w);renderTrend();if(kw.tagName==='BUTTON')document.querySelector('#tAdsT').scrollIntoView({behavior:'smooth',block:'start'});return 1}
+  const sm=e.target.closest('[data-sim]');if(sm){e.preventDefault();location.hash='sim-'+sm.dataset.sim;scrollTo(0,0);return 1}
   const sq=e.target.closest('[data-sq]');if(sq){$('#sQ').value=sq.dataset.sq;renderSearch();return 1}
 }
 ['#prSort','#prDest'].forEach(s=>$(s).addEventListener('change',()=>{prLimit=48;renderProducts()}));
@@ -538,7 +570,8 @@ $('#prQ').addEventListener('input',()=>{prLimit=48;renderProducts()});
 ['#tGrp','#tNoBrand'].forEach(s=>$(s).addEventListener('change',()=>{tSel.clear();renderTrend()}));
 $('#sForm').addEventListener('submit',e=>{e.preventDefault();renderSearch()});
 let sT;$('#sQ').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(renderSearch,250)});
-['#sGrp','#sLive'].forEach(s=>$(s).addEventListener('change',renderSearch));
+['#sGrp','#sLive','#sOcr'].forEach(s=>$(s).addEventListener('change',renderSearch));
+['#simGrp','#simLive'].forEach(s=>$(s).addEventListener('change',()=>renderSimilar(location.hash.slice(5))));
 document.addEventListener('click',e=>{
   const c=e.target.closest('button.chip');if(c){grp=c.dataset.g;document.querySelectorAll('button.chip:not(.oy)').forEach(b=>b.setAttribute('aria-pressed',b===c));renderAds();return}
   const m=e.target.closest('button.more');if(m){const cp=m.previousElementSibling;cp.classList.toggle('open');m.textContent=cp.classList.contains('open')?'접기':'더 보기';return}
@@ -564,10 +597,11 @@ $('#fDur').addEventListener('change',()=>{$('#dMin').value='';$('#dMax').value='
 markQd();
 $('#fQ').addEventListener('input',renderAds);
 addEventListener('hashchange',route);
-function jump(){if(PAGES[location.hash.slice(1)]){scrollTo(0,0);return}const n=document.querySelector('.layout');if(!n)return;const y=n.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function jump(){if(PAGES[location.hash.slice(1)]||location.hash.startsWith('#sim-')){scrollTo(0,0);return}const n=document.querySelector('.layout');if(!n)return;const y=n.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 (async()=>{
   try{const r=await fetch('data/ads.json');D=await r.json();}catch(e){$('#headline').textContent='데이터를 불러오지 못했습니다';return}
   try{const r=await fetch('data/insights.json');if(r.ok)INS=await r.json();}catch(e){}
+  await Promise.all([fetch('data/ocr.json').then(r=>r.ok?r.json():{}).then(j=>OCR=j).catch(()=>{}),fetch('data/sim.json').then(r=>r.ok?r.json():{}).then(j=>SIM=j).catch(()=>{})]);
   D.brands.forEach(b=>bmap[b.key]=b);
   kpis();insight();opts();method();route();loadImages();
 })();

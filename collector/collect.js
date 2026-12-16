@@ -20,6 +20,26 @@ function thumb(s) {
     (c[0] && (c[0].resized_image_url || c[0].original_image_url || c[0].video_preview_image_url)) ||
     ((s.extra_images || [])[0] || {}).resized_image_url || null;
 }
+// 영상: 게재 중 광고만, 저화질(SD) 파일을 크기 제한을 두고 내려받는다 (raw/<id>.mp4)
+function vurl(s) {
+  const v = (s.videos || [])[0] || (s.cards || []).find(c => c.video_sd_url || c.video_hd_url) || {};
+  return v.video_sd_url || v.video_hd_url || null;
+}
+const MAX_VIDEOS = +(process.env.MAX_VIDEOS || 15), VIDEO_MAX_BYTES = 15 * 1024 * 1024;
+let nVideos = 0;
+function grabVideo(rec, s, active, outDir, execFileSync, log) {
+  const u = vurl(s); if (!u || !active || nVideos >= MAX_VIDEOS) return;
+  const f = path.join(outDir, 'raw', rec.id + '.mp4');
+  if (fs.existsSync(f)) { rec.video_raw = `raw/${rec.id}.mp4`; return; }
+  try {
+    execFileSync('curl', ['-sf', '--max-time', '90', '--max-filesize', String(VIDEO_MAX_BYTES), '-o', f, u]);
+    rec.video_raw = `raw/${rec.id}.mp4`; nVideos++;
+  } catch (e) {
+    try { fs.unlinkSync(f); } catch (_) {}
+    let host = ''; try { host = new URL(u).hostname; } catch (_) {}
+    log.push(`영상 실패 ${rec.id} (${host}${e.status === 63 ? ', 15MB 초과' : ''})`);
+  }
+}
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ locale: 'ko-KR', viewport: { width: 1400, height: 1000 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' });
@@ -82,6 +102,7 @@ function thumb(s) {
         cta: s.cta_text || card0.cta_text || '', link: s.link_url || card0.link_url || '', caption: s.caption || '', cards: (s.cards || []).length, img: t ? `raw/${a.ad_archive_id}.jpg` : null, thumb_url: t,
         has_video: !!((s.videos || []).length || (s.cards || []).some(c => c.video_preview_image_url)), profile_uri: s.page_profile_uri || '', byline: s.byline || '', branded: !!s.branded_content, categories: s.page_categories || [], beauty: isBeauty(a) };
       if (t) { try { execFileSync('curl', ['-sf', '--max-time', '30', '-o', path.join(outDir, rec.img), t]); } catch (e) { rec.img = null; } }
+      grabVideo(rec, s, a.is_active, outDir, execFileSync, log);
       out.push(rec); n++;
     }
     for (let i = log.length - 1; i >= 0; i--) if (log[i].startsWith('키워드 ' + kw + ':')) log.splice(i, 1);
@@ -121,6 +142,7 @@ function thumb(s) {
         profile_uri: s.page_profile_uri || '', byline: s.byline || '', branded: !!s.branded_content, img });
       const a2 = out[out.length - 1];
       if (a2.thumb_url) { try { execFileSync('curl', ['-sf', '--max-time', '30', '-o', path.join(outDir, a2.img), a2.thumb_url]); } catch (e) { a2.img = null; } }
+      grabVideo(a2, s, a.is_active, outDir, execFileSync, log);
     }
     if (!fail) done.add(br.key);
     save();

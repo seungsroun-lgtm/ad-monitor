@@ -316,8 +316,9 @@ function kpis(){
   const mx=comp.reduce((m,a)=>a.days>m.days?a:m,{days:0});
   const k=[['Brands','모니터링 브랜드',s.n_comp_brands+'개','data-go="brands"'],['Live Ads','게재 중인 경쟁사 광고',s.n_comp_ads.toLocaleString()+'개','data-go="all"'],['Long-running','30일 이상 켜둔 광고',s.n_long.toLocaleString()+'개','data-go="long"'],['Top Appeal',`가장 많이 쓰는 소구점 (${top.brands}/${top.of})`,top.k,`data-go="all" data-appeal="${esc(top.k)}"`],['Longest',`최장 게재 · ${mx.brand?bmap[mx.brand].name:'-'}`,mx.days+'일',`data-go="all" data-brand="${esc(mx.brand||'')}"`]];
   $('#kpis').innerHTML=k.map(([e,l,v,g],i)=>`<button class="kpi" ${g}><small>${e}</small><em>${esc(l)}</em><b${i===3?' class="t"':''}>${esc(v)}</b></button>`).join('');
-  const t=new Date(s.collected_at);
-  $('#stamp').textContent=`메타 광고 라이브러리 · 대한민국 · 게재 중 광고 · ${t.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})} 기준 · 매일 아침 갱신`;
+  // 마지막 갱신 시각: 하루 중 여러 회차로 나눠 수집하므로 가장 최근 값을 씀
+  const t=new Date(Math.max(...[s.updated_at,s.collected_at,INS&&INS.generated_at].filter(Boolean).map(x=>Date.parse(x)).filter(x=>!isNaN(x))));
+  $('#stamp').textContent=`메타 광고 라이브러리 · 대한민국 · 게재 중 광고 · ${t.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})} 갱신 · 하루 3번 갱신`;
 }
 function insight(){
   if(INS&&INS.headline)$('#headline').textContent=INS.headline;
@@ -339,8 +340,8 @@ function opts(){
   $('#grpChips').innerHTML=groups.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===grp}">${esc(g)}</button>`).join('');
 }
 function card(a){
-  const b=bmap[a.brand],src=IMG[a.brand]&&IMG[a.brand][a.id];
-  const img=src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy">`:`<div class="none">${a.img?(IMG[a.brand]?'이미지 없음':'이미지 불러오는 중'):'이미지 없음'}</div>`;
+  const b=bmap[a.brand],src=thumbOf(a);
+  const img=src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;none&quot;&gt;이미지 없음&lt;/div&gt;'">`:`<div class="none">${a.img?(IMG[a.brand]?'이미지 없음':'이미지 불러오는 중'):'이미지 없음'}</div>`;
   const ver=a.variants>1?` · 버전 ${a.variants}개`:'';
   const vid=a.has_video||a.format==='영상';
   return`<article class="card${isPast(a)?' past':''}" style="position:relative"><a class="ph" href="${origUrl(a)}" data-view="${esc(a.id)}" title="${a.video?'영상 재생':'크게 보기'}">${img}${vid?'<span class="play"></span>':''}${a.video?'<span class="playlbl">영상 재생</span>':''}${isPast(a)?'<span class="endb">종료</span>':`<span class="days${a.days>=LONG?' long':''}">${a.days}일째 게재</span>`}<span class="fmt">${esc(a.format)}</span></a><button class="star" data-fav="${esc(a.id)}" aria-pressed="${FAV.has(a.id)}" aria-label="즐겨찾기" title="즐겨찾기">${FAV.has(a.id)?'★':'☆'}</button>
@@ -432,7 +433,8 @@ const PAGES={products:'#pProducts',trend:'#pTrend',search:'#pSearch'};
 let PROD='',PRODS=new Map(),prLimit=48,tMode='m',tOff=0,tSel=new Set();
 const GSEL={comp:a=>{const g=bmap[a.brand].group;return g!=='자사'&&!KWG.includes(g)},kw:a=>KWG.includes(bmap[a.brand].group),own:a=>bmap[a.brand].group==='자사'};
 const endOf=a=>isPast(a)?a.last_seen:D.summary.today;           // 광고가 마지막으로 게재 중이던 날
-const thumbOf=a=>IMG[a.brand]&&IMG[a.brand][a.id];
+// 썸네일이 없으면(그날 썸네일 파일 반영이 빠진 경우) 저장해 둔 원본 이미지로 대신 보여 줌
+const thumbOf=a=>(IMG[a.brand]&&IMG[a.brand][a.id])||(SAVE&&a.img&&IMG[a.brand]?`images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg`:undefined);
 const badTxt=t=>!t||t.includes('{{');
 function pname(a){
   let t=!badTxt(a.title)?a.title:!badTxt(a.link_desc)&&a.link_desc.length<90?a.link_desc:'';

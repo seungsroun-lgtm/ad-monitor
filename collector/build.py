@@ -81,7 +81,8 @@ for a in raw['ads']:
                appeals=[n for n, r in APPEALS_C if r.search(txt)], variants=a['variants'] or 1,
                platforms=a['platforms'], body=a['body'][:600], title=a['title'][:120], link_desc=a['link_desc'][:120],
                cta=a['cta'], dest=dest(a), oy=oy_tags(txt, a), has_video=a['has_video'],
-               url='https://www.facebook.com/ads/library/?id=' + a['id'], img=False, via_kw=a.get('via_kw'))
+               url='https://www.facebook.com/ads/library/?id=' + a['id'], img=False, via_kw=a.get('via_kw'),
+               cards=max(a.get('cards') or 0, a.get('n_card') or 0))
     p = os.path.join(run, a['img']) if a['img'] else None
     if p and os.path.exists(p):
         try:

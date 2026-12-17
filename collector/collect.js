@@ -67,13 +67,16 @@ function grabVideo(rec, s, active, outDir, execFileSync, log) {
       try {
         rl = false;
         const resp = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 });
-        // 403 등 거부 응답: 차단으로 보고 재시도 없이 실패 처리(우회하지 않음)
-        if (!resp || resp.status() >= 400) { rl = true; log.push('HTTP ' + (resp ? resp.status() : '응답 없음') + ' ' + u.slice(-40)); return null; }
+        // 메타는 첫 응답을 403으로 주고도 화면에 광고 목록을 정상으로 보여 주는 경우가 많음.
+        // 그래서 상태 코드만으로 판단하지 않고, 화면에 광고 데이터가 있는지로 판단함.
+        const st = resp ? resp.status() : 0;
         await p.waitForTimeout(9000);
         const html = await p.content(); f = [];
         for (const m of html.matchAll(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/g))
           if (m[1].includes('ad_archive_id')) { try { walk(JSON.parse(m[1]), f); } catch (e) {} }
         if (f.length) return f;
+        // 거부 응답이고 화면에도 광고가 없을 때만 차단으로 보고 재시도 없이 실패 처리(우회하지 않음)
+        if (!resp || st >= 400) { rl = true; log.push('HTTP ' + (st || '응답 없음') + ', 화면에 광고 없음 ' + u.slice(-40)); return null; }
       } catch (e) { log.push('err ' + e.message.slice(0, 80)); }
       if (rl) return null;                                   // 요청 한도: 바로 실패
       if (mustHave && attempt < 1) { log.push('retry ' + u.slice(-40)); await sleep(90000); continue; }

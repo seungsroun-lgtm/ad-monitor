@@ -86,6 +86,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .lbw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);max-height:92vh}.lbm{background:#111;display:grid;place-items:center;position:relative;min-height:320px}.lbm img,.lbm video{max-width:100%;max-height:92vh;object-fit:contain;display:block}
 .lbi{padding:22px 22px 18px;overflow:auto;max-height:92vh}.lbi h3{margin:0 0 6px;font-size:20px}.lbi .copy{white-space:pre-wrap;-webkit-line-clamp:unset;display:block;max-height:none}.lbx{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer;z-index:2}
 .lbact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lbact a,.lbact button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}.lbact .pri{background:var(--g);border-color:var(--g);color:#fff}
+.lbnav{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer;z-index:2}.lbnav.p{left:10px}.lbnav.n{right:10px}.lbcnt{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#000a;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:12px}.lbdots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.lbdots button{width:54px;height:54px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--panel)}.lbdots button[aria-current=true]{border-color:var(--g)}.lbdots img{width:100%;height:100%;object-fit:cover;display:block}
 .vnote{position:absolute;left:10px;bottom:10px;right:10px;background:#000c;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px}
 @media(max-width:760px){.lbw{grid-template-columns:1fr;overflow:auto}.lbm img{max-height:60vh}.lbi{max-height:none;overflow:visible}}
 .fmt{position:absolute;right:8px;bottom:8px;background:#000000a0;color:#fff;font-size:12px;padding:3px 7px;border-radius:4px}
@@ -345,7 +346,7 @@ function card(a){
   const img=src?`<img alt="${esc(b.name)} 광고 이미지" src="${src}" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;none&quot;&gt;이미지 없음&lt;/div&gt;'">`:`<div class="none">${a.img?(IMG[a.brand]?'이미지 없음':'이미지 불러오는 중'):'이미지 없음'}</div>`;
   const ver=a.variants>1?` · 버전 ${a.variants}개`:'';
   const vid=a.has_video||a.format==='영상';
-  return`<article class="card${isPast(a)?' past':''}" style="position:relative"><a class="ph" href="${origUrl(a)}" data-view="${esc(a.id)}" title="${a.video?'영상 재생':'크게 보기'}">${img}${vid?'<span class="play"></span>':''}${a.video?'<span class="playlbl">영상 재생</span>':''}${isPast(a)?'<span class="endb">종료</span>':`<span class="days${a.days>=LONG?' long':''}">${a.days}일째 게재</span>`}<span class="fmt">${esc(a.format)}</span></a><button class="star" data-fav="${esc(a.id)}" aria-pressed="${FAV.has(a.id)}" aria-label="즐겨찾기" title="즐겨찾기">${FAV.has(a.id)?'★':'☆'}</button>
+  return`<article class="card${isPast(a)?' past':''}" style="position:relative"><a class="ph" href="${origUrl(a)}" data-view="${esc(a.id)}" title="${a.video?'영상 재생':'크게 보기'}">${img}${vid?'<span class="play"></span>':''}${a.video?'<span class="playlbl">영상 재생</span>':''}${isPast(a)?'<span class="endb">종료</span>':`<span class="days${a.days>=LONG?' long':''}">${a.days}일째 게재</span>`}<span class="fmt">${esc(a.format)}${a.n_img>1?` · ${a.n_img}장`:''}</span></a><button class="star" data-fav="${esc(a.id)}" aria-pressed="${FAV.has(a.id)}" aria-label="즐겨찾기" title="즐겨찾기">${FAV.has(a.id)?'★':'☆'}</button>
   <div class="cb"><div class="br"><button class="bn" data-go="all" data-brand="${esc(a.brand)}">${esc(b.name)}</button><span class="mute small">${esc(a.start)} 시작${isPast(a)?' · '+esc(a.last_seen.slice(5).replace('-','/'))+' 마지막 확인':''}</span></div>
   <div class="copy">${esc(a.body||a.title)}</div>${(a.body||'').length>90?'<button class="more">더 보기</button>':''}
   <div class="tags">${a.oy.filter(t=>OYK.includes(t)).map(t=>`<button class="tag oyt${t==='오특'?' ot':t==='올영라이브'?' lv':''}" data-go="${t==='오특'?'otuk':t==='올영라이브'?'oylive':'oysale'}">${esc(t)}</button>`).join('')}${a.appeals.map(t=>`<button class="tag" data-go="all" data-appeal="${esc(t)}">${esc(t)}</button>`).join('')}${a.creative.slice(1).map(t=>`<button class="tag c" data-go="all" data-fmt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
@@ -563,27 +564,40 @@ function renderSimilar(id){
   $('#simRes').innerHTML=r.length?`<div class="grid">${r.map(({x,d})=>card(x).replace('<span class="fmt">',`<span class="simsc">유사도 ${Math.max(0,Math.round(100*(1-d)))}%</span><span class="fmt">`)).join('')}</div>`:'<div class="empty">조건에 맞는 광고가 없습니다.</div>';
 }
 /* 크게 보기: 메타 광고 라이브러리로 나가지 않고 사이트에 저장한 원본 이미지를 보여줌 */
+/* 캐러셀·DCO: 저장한 카드 이미지 전부(1장째 + <id>_2.jpg ...) */
+function imgsOf(a){const l=[origUrl(a)];if(SAVE&&a.n_img>1)for(let k=2;k<=a.n_img;k++)l.push(`images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}_${k}.jpg`);return l}
+/* 저장본으로 다 못 보여 주는 광고(영상 파일 없음, 카드 일부만 저장, 이미지 없음) → 메타 광고 라이브러리 버튼 */
+function missingOf(a){const vid=a.has_video||a.format==='영상',multi=a.cards?a.cards>1:(a.creative||[]).includes('다중 카드'),r=[];
+  if(vid&&!a.video)r.push('영상');if(multi&&(a.n_img||1)<(a.cards||2))r.push('카드 이미지');if(!a.img&&!thumbOf(a))r.push('이미지');return r}
+function metaUrl(a){return a.url||`https://www.facebook.com/ads/library/?id=${encodeURIComponent(a.id)}`}
+let LBI=0,LBA=null;
+function lbShow(i){const l=imgsOf(LBA);LBI=(i+l.length)%l.length;const im=$('#lbimg');if(im){im.src=l[LBI];const th=thumbOf(LBA);im.onerror=LBI===0&&th?()=>{im.onerror=null;im.src=th}:null}
+  const c=$('#lbcnt');if(c)c.textContent=`${LBI+1} / ${l.length}`;document.querySelectorAll('#lbdots button').forEach((b,k)=>b.setAttribute('aria-current',k===LBI))}
 function origUrl(a){return SAVE&&a.img?`images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg`:(thumbOf(a)||'#')}
 function openView(id){
   const a=(renderSimilar.m||(renderSimilar.m=new Map(D.ads.map(x=>[x.id,x])))).get(id);if(!a)return;
   const b=bmap[a.brand],th=thumbOf(a),vid=a.has_video||a.format==='영상';
+  LBA=a;LBI=0;const gal=!a.video&&imgsOf(a).length>1,miss=missingOf(a);
   const media=a.video?`<video controls playsinline preload="metadata" poster="${th||''}" src="${esc(a.video)}"></video>`:`<img id="lbimg" alt="${esc(b.name)} 광고 이미지" src="${origUrl(a)}">`;
-  $('#lbm').innerHTML=media+(vid&&!a.video?`<div class="vnote">영상 광고입니다. 영상 파일은 아직 저장하지 않아 첫 화면 이미지만 보여 드립니다.</div>`:'')+(isPast(a)?'<span class="endb">종료</span>':'');
-  const im=$('#lbimg');if(im&&th)im.onerror=()=>{im.onerror=null;im.src=th};
+  $('#lbm').innerHTML=media+(gal?`<button class="lbnav p" data-lbnav="-1" aria-label="이전 이미지">‹</button><button class="lbnav n" data-lbnav="1" aria-label="다음 이미지">›</button><span class="lbcnt" id="lbcnt">1 / ${imgsOf(a).length}</span>`:'')+(vid&&!a.video?`<div class="vnote">영상 광고입니다. 영상 파일을 저장하지 못해(종료된 광고이거나 저장 한도) 첫 화면 이미지만 보여 드립니다. 영상은 ‘메타 광고 라이브러리에서 보기’ 버튼으로 확인해 주세요.</div>`:'')+(isPast(a)?'<span class="endb">종료</span>':'');
+  lbShow(0);
   $('#lbi').innerHTML=`<p class="mute small" style="margin:0 0 4px">${esc(b.group||'')}</p><h3>${esc(b.name)}</h3>
   <p class="mute small" style="margin:0 0 12px">${esc(a.start)} 시작 · ${isPast(a)?`<b class="endt">종료</b> · ${esc(a.last_seen)} 마지막 확인 · ${a.days}일 게재`:a.days+'일째 게재'} · ${esc(a.format)}${a.variants>1?' · 버전 '+a.variants+'개':''}</p>
-  ${a.title&&!badTxt(a.title)?`<p style="margin:0 0 8px;font-weight:700">${esc(a.title)}</p>`:''}<div class="copy">${esc(a.body||'')}</div>
+  ${gal?`<div class="lbdots" id="lbdots">${imgsOf(a).map((u,k)=>`<button data-lbgo="${k}" aria-label="${k+1}번째 이미지" aria-current="${k===0}"><img alt="" src="${u}" loading="lazy"></button>`).join('')}</div>`:''}${a.title&&!badTxt(a.title)?`<p style="margin:0 0 8px;font-weight:700">${esc(a.title)}</p>`:''}<div class="copy">${esc(a.body||'')}</div>
   ${OCR[a.id]?`<div class="ocr" style="margin-top:12px"><b>이미지 속 글자</b> ${esc(OCR[a.id])}</div>`:''}
   <div class="tags" style="margin-top:12px">${a.oy.filter(t=>OYK.includes(t)).map(t=>`<span class="tag oyt${t==='오특'?' ot':t==='올영라이브'?' lv':''}">${esc(t)}</span>`).join('')}${a.appeals.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
   <p class="mute small" style="margin:12px 0 0">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}</p>
-  <div class="lbact">${SAVE&&a.img?`<a class="pri" href="${origUrl(a)}" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}${SIM[a.id]?`<button data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}<button data-fav="${esc(a.id)}" class="star" aria-pressed="${FAV.has(a.id)}" style="position:static;width:auto;height:auto">${FAV.has(a.id)?'★ 즐겨찾기됨':'☆ 즐겨찾기'}</button></div>`;
+  <div class="lbact">${SAVE&&a.img?`<a class="pri" href="${origUrl(a)}" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}${SIM[a.id]?`<button data-sim="${esc(a.id)}">비슷한 이미지</button>`:''}<button data-fav="${esc(a.id)}" class="star" aria-pressed="${FAV.has(a.id)}" style="position:static;width:auto;height:auto">${FAV.has(a.id)?'★ 즐겨찾기됨':'☆ 즐겨찾기'}</button>${miss.length?`<a href="${esc(metaUrl(a))}" target="_blank" rel="noopener">메타 광고 라이브러리에서 보기 ↗</a>`:''}</div>${miss.length?`<p class="mute small" style="margin:8px 0 0">사이트에 저장하지 못한 부분(${esc(miss.join('·'))})이 있어 메타 원본 페이지로 연결합니다(새 창). 종료된 광고는 메타에서도 안 보일 수 있습니다.</p>`:''}`;
   const d=$('#lb');if(!d.open)d.showModal();
 }
 $('#lbx').addEventListener('click',()=>$('#lb').close());
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
 $('#lb').addEventListener('close',()=>{const v=$('#lbm video');if(v)v.pause()});
+document.addEventListener('keydown',e=>{if(!$('#lb').open||!$('#lbcnt'))return;if(e.key==='ArrowLeft')lbShow(LBI-1);else if(e.key==='ArrowRight')lbShow(LBI+1)});
 document.addEventListener('click',e=>{if(pageClick(e))e.stopPropagation()},true);
 function pageClick(e){
+  const ln=e.target.closest('[data-lbnav]');if(ln){lbShow(LBI+(+ln.dataset.lbnav));return 1}
+  const lg=e.target.closest('[data-lbgo]');if(lg){lbShow(+lg.dataset.lbgo);return 1}
   const vw=e.target.closest('[data-view]');if(vw&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openView(vw.dataset.view);return 1}
   if(e.target.closest('#lb [data-sim]'))$('#lb').close();
   const sb=e.target.closest('#sBrands [data-go]');if(sb){go('all',sb.dataset);return 1}

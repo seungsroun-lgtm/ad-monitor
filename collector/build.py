@@ -108,7 +108,7 @@ for n, _ in APPEALS:
 nb = len({x['brand'] for x in comp})
 long_ads = [x for x in comp if x['days'] >= 30]
 summary = {
-  'collected_at': raw['collected_at'], 'today': today.isoformat(), 'long_cutoff_days': 30,
+  'collected_at': raw['collected_at'], 'updated_at': raw.get('updated_at') or raw['collected_at'], 'today': today.isoformat(), 'long_cutoff_days': 30,
   'n_ads': len(ads), 'n_comp_ads': len(comp), 'n_comp_brands': nb,
   'appeal_share': share(comp, 'appeals'), 'appeal_brand_spread': [{'k': k, 'brands': v, 'of': nb} for k, v in sorted(brand_spread.items(), key=lambda kv: -kv[1])],
   'creative_share': share(comp, 'creative'), 'format_share': share(comp, 'format'), 'dest_share': share(comp, 'dest'),

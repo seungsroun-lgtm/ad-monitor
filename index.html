@@ -359,7 +359,9 @@ function filtered(){
   const lv=$('#fLive').value;
   let r=D.ads.filter(a=>(!lv||(lv==='past')===isPast(a))&&(!df||a.start>=df)&&(!dt||a.start<=dt)&&a.days>=mn&&a.days<=mx&&(VF[view]||VF.all)(a)&&(!fb||a.brand===fb)&&(grp==='전체'||bmap[a.brand].group===grp)&&(!PROD||pkey(a)===PROD)&&(!fa||a.appeals.includes(fa))&&(!ff||a.creative.includes(ff))&&(!q||(a.body+' '+a.title+' '+a.link_desc+' '+(OCR[a.id]||'')).toLowerCase().includes(q)));
   const so=$('#fSort').value;
-  r.sort(so==='new'?(x,y)=>x.days-y.days:so==='var'?(x,y)=>y.variants-x.variants||y.days-x.days:(x,y)=>y.days-x.days);
+  // 게재 중인 광고를 항상 종료 광고보다 위에, 그 안에서 고른 정렬 기준 적용
+  const so2=so==='new'?(x,y)=>x.days-y.days:so==='var'?(x,y)=>y.variants-x.variants||y.days-x.days:(x,y)=>y.days-x.days;
+  r.sort((x,y)=>(isPast(x)-isPast(y))||so2(x,y));
   return r;
 }
 function renderAds(){
@@ -375,7 +377,7 @@ function renderAds(){
 function renderBrands(){
   const groups=[...new Set(D.brands.map(b=>b.group))];
   $('#brandGrid').innerHTML=groups.map(g=>`<div class="grp"><h3>${esc(g)}</h3></div><div class="bgrid">${D.brands.filter(b=>b.group===g).map(b=>{
-    const top=D.ads.filter(a=>a.brand===b.key).sort((x,y)=>y.days-x.days).slice(0,4);
+    const top=D.ads.filter(a=>a.brand===b.key).sort((x,y)=>(isPast(x)-isPast(y))||y.days-x.days).slice(0,4);
     return`<button class="bc" data-go="all" data-brand="${esc(b.key)}"><h3>${esc(b.name)}${b.recommended?'<span class="rec">추천 추가</span>':''}</h3>
     <div class="n"><span><b>${b.n}</b><span class="mute small">게재 중</span></span><span><b>${b.n_all||b.n}</b><span class="mute small">누적</span></span><span><b>${b.n_long}</b><span class="mute small">30일+</span></span><span><b>${b.max_days}</b><span class="mute small">최장(일)</span></span><span><b>${b.n_oy||0}</b><span class="mute small">올영세일·오특</span></span></div>
     <div class="tags">${b.top_appeals.map(x=>`<span class="tag">${esc(x.k)} ${x.pct}%</span>`).join('')||'<span class="mute small">광고 없음</span>'}</div>
@@ -519,7 +521,7 @@ function renderTrend(){
   }
   $('#tSel').textContent=tSel.size?`${tSel.size}개 선택됨`:'키워드를 눌러 광고를 보세요';
   $('#tNote').textContent=`이 기간에 게재 중이던 광고 ${N.toLocaleString()}개 기준. 광고 수 = 그 단어가 문구·제목에 들어간 광고 수(한 광고에서 여러 번 나와도 1개). 이전 기간 대비는 바로 앞 ${tMode==='d'?'날':tMode==='w'?'주':'달'}과 비교한 차이입니다${tOff===0&&tMode!=='d'?'(이번 기간은 마지막 수집일까지만 집계)':''}. 광고는 수집을 시작한 뒤부터 쌓였으니 오래된 기간일수록 적게 잡힙니다. 메타 광고만 수집해 다른 SNS는 포함되지 않습니다.`;
-  const sel=[...tSel],hit=sel.length?cur.ads.filter(a=>sel.every(w=>toks(a).has(w))).sort((x,y)=>y.days-x.days):[];
+  const sel=[...tSel],hit=sel.length?cur.ads.filter(a=>sel.every(w=>toks(a).has(w))).sort((x,y)=>(isPast(x)-isPast(y))||y.days-x.days):[];
   $('#tAdsT').textContent=sel.length?`'${sel.join("' + '")}'가 들어간 광고`:'선택한 키워드가 들어간 광고';
   $('#tAdsN').textContent=sel.length?`${hit.length}개${hit.length>40?' 중 40개 표시':''}`:'';
   $('#tAds').innerHTML=sel.length?(hit.length?`<div class="grid">${hit.slice(0,40).map(card).join('')}</div>`:'<div class="empty">선택한 단어가 모두 들어간 광고가 없습니다.</div>'):'';

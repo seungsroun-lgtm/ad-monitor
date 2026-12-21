@@ -181,6 +181,13 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
 @media(max-width:600px){.sr{grid-template-columns:84px minmax(0,1fr);gap:10px}}
 .fchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--g2);margin:0 0 10px}.fchip button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--ink);width:26px;height:26px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
+/* 검색 트렌드 차트: 브랜드 색은 trend_keywords.json 순서로 고정(선택을 바꿔도 색이 바뀌지 않음) */
+#pNaver{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);--grid:light-dark(#e7e7e7,#303030);--axis:light-dark(#c2c2c2,#474747)}
+.nchart{position:relative;margin-top:12px;min-height:300px}.nchart svg{display:block;width:100%;height:auto;overflow:visible}.nchart text{font-size:12px;fill:var(--mute);font-variant-numeric:tabular-nums}.nchart .lbl{fill:var(--ink);font-weight:600}
+.nchart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.nchart .gl{stroke:var(--grid);stroke-width:1}.nchart .bl{stroke:var(--axis);stroke-width:1}.nchart .xh{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.ntip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px #0002;min-width:170px;z-index:2}.ntip b{display:block;margin-bottom:4px}.ntip div{display:flex;gap:8px;align-items:center;justify-content:space-between}.ntip i,.nsw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+#pNaver .kt td,#pNaver .kt th{white-space:nowrap}@media(max-width:600px){#pNaver .kt td:nth-child(4),#pNaver .kt th:nth-child(4),#pNaver .kt td:nth-child(6),#pNaver .kt th:nth-child(6){display:none}}
+#nChips .chip i{margin-right:6px;vertical-align:0}.nempty{display:grid;place-items:center;min-height:300px;color:var(--mute);text-align:center;padding:20px}
 </style>
 </head>
 <body>
@@ -189,6 +196,7 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
   <a href="#products" data-r="products"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>광고 상품</a>
   <a href="#trend" data-r="trend"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>카피 트렌드</a>
   <a href="#search" data-r="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>문구 검색</a>
+  <a href="#naver" data-r="naver"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>검색 트렌드</a>
   <hr>
   <a href="#brands" data-r="brands"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>브랜드</a>
 </nav>
@@ -256,6 +264,23 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
   <p class="prog" id="sCount"></p><div class="chips" id="sBrands"></div>
   <div class="sres" id="sRes"></div>
   <p class="note">메타 광고 라이브러리에서 가져온 광고 문구와, 광고 이미지(영상은 첫 화면)에서 자동으로 읽은 글자를 검색합니다. 이미지 글자는 자동 인식이라 오타·누락이 있을 수 있습니다. 영상 속 대사는 수집하지 않아 검색되지 않습니다.</p>
+</section>
+
+<section class="page" id="pNaver" hidden>
+  <div class="ph2"><h1>네이버 검색어 트렌드</h1><p>제로이드와 주요 더마 브랜드를 네이버에서 얼마나 찾는지 비교합니다.</p></div>
+  <div class="panel">
+    <div class="trow" style="margin-top:0">
+      <div class="seg" id="nMode"><button data-m="d">일간 · 90일</button><button data-m="w" aria-pressed="true">주간 · 52주</button><button data-m="m">월간 · 12개월</button></div>
+      <span class="chips" id="nChips" aria-label="브랜드 선택"></span>
+    </div>
+    <div class="nchart" id="nChart"></div>
+    <p class="note" id="nMeta"></p>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3 style="margin:0 0 8px">브랜드별 검색 지수</h3>
+    <div class="kwrap"><table class="kt"><thead><tr><th>브랜드</th><th class="n">최근 4주 평균</th><th class="n">직전 4주 대비</th><th class="n">최근 1년 평균</th><th class="n">1년 중 최고일</th><th>검색어</th></tr></thead><tbody id="nBody"></tbody></table></div>
+    <p class="note">값은 실제 검색 횟수가 아니라 상대 지수입니다. 이 화면의 7개 브랜드 중 최근 1년 하루 검색량이 가장 많았던 날을 100으로 놓고 나머지를 비율로 나타냈습니다. 네이버는 한 번에 5개 그룹까지만 비교해 주므로, 나머지 그룹은 겹치는 기준 브랜드 값으로 맞춰 이어 붙였습니다(작은 오차가 있을 수 있음). '리쥬란'만으로는 시술 검색이 섞여 '리쥬란코스메틱·리쥬란 화장품·리쥬란 크림'으로만 셉니다. 브랜드·검색어는 collector/trend_keywords.json에서 바꿀 수 있습니다.</p>
+  </div>
 </section>
 
 <section class="page" id="pSimilar" hidden>
@@ -408,7 +433,7 @@ function route(){
   $('#pSimilar').hidden=true;
   document.querySelectorAll('.rail a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===(pg?h:h==='brands'?'brands':'home')?'page':'false'));
   $('#homeTop').hidden=!!pg;$('#pMain').hidden=!!pg;Object.entries(PAGES).forEach(([k,s])=>$(s).hidden=k!==h);
-  if(pg){view=h;if(h==='products')renderProducts();else if(h==='trend')renderTrend();else renderSearch();return}
+  if(pg){view=h;if(h==='products')renderProducts();else if(h==='trend')renderTrend();else if(h==='naver')renderNaver();else renderSearch();return}
   view=(h in VF||h==='brands'||h==='map')?h:'all';
   if(h.startsWith('brand-')&&bmap[h.slice(6)])$('#fBrand').value=h.slice(6);
   document.querySelectorAll('nav.tabs a').forEach(a=>{a.setAttribute('aria-current',a.dataset.v===view?'page':'false');if(a.dataset.v===view&&innerWidth<=900)a.scrollIntoView({inline:'center',block:'nearest'});const f=VF[a.dataset.v];a.querySelector('.n').textContent=f?D.ads.filter(f).length:''});
@@ -433,7 +458,7 @@ async function loadImages(){
   await Promise.all([kwp,...keys.map(async k=>{try{const r=await fetch('img/'+k+'.json');if(r.ok)IMG[k]=await r.json();else IMG[k]={}}catch(e){IMG[k]={}}tick();})]);
 }
 /* ===== 광고 상품 · 카피 트렌드 · 문구 검색 ===== */
-const PAGES={products:'#pProducts',trend:'#pTrend',search:'#pSearch'};
+const PAGES={products:'#pProducts',trend:'#pTrend',search:'#pSearch',naver:'#pNaver'};
 let PROD='',PRODS=new Map(),prLimit=48,tMode='m',tOff=0,tSel=new Set();
 const GSEL={comp:a=>{const g=bmap[a.brand].group;return g!=='자사'&&!KWG.includes(g)},kw:a=>KWG.includes(bmap[a.brand].group),own:a=>bmap[a.brand].group==='자사'};
 const endOf=a=>isPast(a)?a.last_seen:D.summary.today;           // 광고가 마지막으로 게재 중이던 날
@@ -620,13 +645,59 @@ let sT;$('#sQ').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(ren
 ['#sGrp','#sLive','#sOcr'].forEach(s=>$(s).addEventListener('change',renderSearch));
 ['#simGrp','#simLive'].forEach(s=>$(s).addEventListener('change',()=>renderSimilar(location.hash.slice(5))));
 document.addEventListener('click',e=>{
-  const c=e.target.closest('button.chip');if(c){grp=c.dataset.g;document.querySelectorAll('button.chip:not(.oy)').forEach(b=>b.setAttribute('aria-pressed',b===c));renderAds();return}
+  const c=e.target.closest('button.chip:not([data-nk])');if(c){grp=c.dataset.g;document.querySelectorAll('button.chip:not(.oy)').forEach(b=>b.setAttribute('aria-pressed',b===c));renderAds();return}
   const m=e.target.closest('button.more');if(m){const cp=m.previousElementSibling;cp.classList.toggle('open');m.textContent=cp.classList.contains('open')?'접기':'더 보기';return}
   const st=e.target.closest('button.star');if(st){const id=st.dataset.fav;FAV.has(id)?FAV.delete(id):FAV.add(id);saveFav();st.setAttribute('aria-pressed',FAV.has(id));st.textContent=FAV.has(id)?'★':'☆';const n=document.querySelector('nav.tabs a[data-v=fav] .n');if(n)n.textContent=FAV.size;if(view==='fav')renderAds();return}
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset);return}
   if(e.target.closest('#reset')){go(view,{noScroll:1});return}
   const h=e.target.closest('a[href^="#"]');if(h&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const v=h.getAttribute('href').slice(1);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);route();if(h.closest('.rail'))scrollTo(0,0);else jump();return}
 });
+/* ===== 네이버 검색어 트렌드 (data/searchtrend.json) ===== */
+let NT=null,nMode='w',nOff=new Set();
+const nCol=i=>`var(--s${i%8+1})`;
+function nSeries(){
+  const d=NT.dates,n=d.length,g=NT.groups;
+  if(nMode==='d'){const s=Math.max(0,n-90);return{x:d.slice(s),lab:d.slice(s),v:g.map(x=>x.data.slice(s))}}
+  const key=nMode==='w'?(t=>{const dt=new Date(t+'T00:00:00Z');dt.setUTCDate(dt.getUTCDate()-((dt.getUTCDay()+6)%7));return dt.toISOString().slice(0,10)}):(t=>t.slice(0,7));
+  const ks=[],ix=new Map();d.forEach((t,i)=>{const k=key(t);if(!ix.has(k)){ix.set(k,[]);ks.push(k)}ix.get(k).push(i)});
+  let keep=ks;if(nMode==='w'&&ix.get(ks[0]).length<7)keep=ks.slice(1);keep=keep.slice(nMode==='w'?-52:-12);
+  return{x:keep,lab:keep.map(k=>nMode==='m'?k.replace('-','.'):k),part:keep.map(k=>ix.get(k).length<(nMode==='w'?7:28)),v:g.map(x=>keep.map(k=>{const is=ix.get(k);return is.reduce((s,i)=>s+x.data[i],0)/is.length}))}}
+const nFmt=v=>v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toFixed(2);
+const nDay=t=>t.slice(5).replace('-','/');
+async function renderNaver(){
+  if(!NT){try{const r=await fetch('data/searchtrend.json');NT=r.ok?await r.json():{}}catch(e){NT={}}}
+  if(!NT.groups){$('#nChart').innerHTML='<div class="nempty">아직 검색 트렌드 데이터가 없습니다.<br>네이버 API 키를 설정하면 다음 수집 때부터 하루 한 번 채워집니다.</div>';$('#nChips').innerHTML='';$('#nBody').innerHTML='';$('#nMeta').textContent='';return}
+  document.querySelectorAll('#nMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===nMode));
+  $('#nChips').innerHTML=NT.groups.map((g,i)=>`<button class="chip" data-nk="${esc(g.key)}" aria-pressed="${!nOff.has(g.key)}"><i class="nsw" style="background:${nCol(i)}"></i>${esc(g.name)}</button>`).join('');
+  const S=nSeries(),on=NT.groups.map((g,i)=>({g,i,v:S.v[i]})).filter(o=>!nOff.has(o.g.key));
+  const W=Math.max(320,$('#nChart').clientWidth||900),H=320,L=40,R=W<600?92:120,T=12,B=30,pw=W-L-R,ph=H-T-B,n=S.x.length;
+  const mx=Math.max(1,...on.flatMap(o=>o.v)),step=mx>50?20:mx>20?10:mx>8?2:mx>4?1:0.5,top=Math.ceil(mx/step)*step;
+  const X=i=>L+(n<2?pw/2:pw*i/(n-1)),Y=v=>T+ph-ph*v/top;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="브랜드별 네이버 검색 지수 추이">`;
+  for(let v=0;v<=top+1e-9;v+=step)s+=`<line class="${v?'gl':'bl'}" x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  const every=Math.ceil(n/(W<600?4:7));for(let i=0;i<n;i+=every)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(nMode==='m'?S.lab[i]:nDay(S.lab[i]))}</text>`;
+  for(const o of on)s+=`<path class="ln" stroke="${nCol(o.i)}" d="${o.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`;
+  // 오른쪽 끝 이름표: 겹치지 않게 14px 간격으로 밀어냄
+  const ends=on.map(o=>({o,y:Y(o.v[n-1])})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<14)ends[k].y=ends[k-1].y+14;
+  for(const e of ends)s+=`<circle cx="${L+pw+8}" cy="${e.y}" r="4" fill="${nCol(e.o.i)}"/><text class="lbl" x="${L+pw+16}" y="${e.y+4}">${esc(e.o.g.name)}</text>`;
+  s+=`<line class="xh" id="nXh" y1="${T}" y2="${T+ph}" x1="-9" x2="-9"/><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent" id="nHit"/></svg><div class="ntip" id="nTip" hidden></div>`;
+  $('#nChart').innerHTML=s;
+  const svg=$('#nChart svg'),tip=$('#nTip'),xh=$('#nXh');
+  const move=ev=>{const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(n-1,Math.round((sx-L)/pw*(n-1))));
+    xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));
+    const lab=nMode==='d'?S.x[i]:nMode==='w'?S.x[i]+' 주':S.lab[i];
+    tip.innerHTML=`<b>${esc(lab)}${S.part&&S.part[i]?' (일부 기간)':''}</b>`+[...on].sort((a,b)=>b.v[i]-a.v[i]).map(o=>`<div><span><i style="background:${nCol(o.i)}"></i> ${esc(o.g.name)}</span><span>${nFmt(o.v[i])}</span></div>`).join('');
+    tip.hidden=false;const px=X(i)*r.width/W;tip.style.left=Math.min(px+12,r.width-tip.offsetWidth-4)+'px';tip.style.top='8px'};
+  $('#nHit').addEventListener('pointermove',move);$('#nHit').addEventListener('pointerdown',move);
+  $('#nHit').addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('x1',-9);xh.setAttribute('x2',-9)});
+  $('#nMeta').textContent=`출처: ${NT.source} · 기간 ${NT.start} ~ ${NT.end}(일별 값을 ${nMode==='d'?'그대로':nMode==='w'?'주(월~일)별 평균으로':'월별 평균으로'} 표시) · ${NT.fetched_on} 받음 · 단위: 상대 지수(최근 1년 중 가장 많이 검색된 날 = 100)`;
+  const d=NT.dates,avg=(a,s,e)=>{const x=a.slice(s,e);return x.reduce((p,c)=>p+c,0)/Math.max(1,x.length)},N=d.length;
+  $('#nBody').innerHTML=NT.groups.map((g,i)=>{const r4=avg(g.data,N-28,N),p4=avg(g.data,N-56,N-28),y=avg(g.data,0,N),mi=g.data.indexOf(Math.max(...g.data)),ch=p4?Math.round(100*(r4-p4)/p4):null;
+    return`<tr${g.own?' class="on"':''}><td><i class="nsw" style="background:${nCol(i)};margin-right:6px"></i>${esc(g.name)}${g.own?' (자사)':''}</td><td class="n">${nFmt(r4)}</td><td class="n">${ch===null?'-':(ch>0?'▲ ':ch<0?'▼ ':'')+Math.abs(ch)+'%'}</td><td class="n">${nFmt(y)}</td><td class="n">${esc(d[mi]||'-')}</td><td class="small mute">${esc(g.keywords.join(', '))}</td></tr>`}).join('');
+}
+document.addEventListener('click',e=>{const m=e.target.closest('#nMode button');if(m){nMode=m.dataset.m;renderNaver();return}
+  const c=e.target.closest('#nChips [data-nk]');if(c){const k=c.dataset.nk;if(nOff.has(k))nOff.delete(k);else if(NT.groups.length-nOff.size>1)nOff.add(k);renderNaver()}});
+addEventListener('resize',()=>{if(view==='naver'&&NT&&NT.groups)renderNaver()});
 const SAVE=/github\.io$|localhost/.test(location.hostname);
 function isPast(a){return !!(a.last_seen&&D.summary.today&&a.last_seen<D.summary.today)}
 ['#fBrand','#fAppeal','#fFmt','#fSort','#fLive'].forEach(s=>$(s).addEventListener('change',renderAds));

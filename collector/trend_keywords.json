@@ -1,0 +1,9 @@
+[
+  {"key": "zeroid", "name": "제로이드", "own": true, "keywords": ["제로이드", "zeroid"]},
+  {"key": "aestura", "name": "에스트라", "keywords": ["에스트라", "aestura"]},
+  {"key": "laroche", "name": "라로슈포제", "keywords": ["라로슈포제", "라로슈 포제", "la roche posay", "laroche posay"]},
+  {"key": "bioderma", "name": "바이오더마", "keywords": ["바이오더마", "bioderma"]},
+  {"key": "physiogel", "name": "피지오겔", "keywords": ["피지오겔", "physiogel"]},
+  {"key": "rejuran", "name": "리쥬란코스메틱", "keywords": ["리쥬란코스메틱", "리쥬란 코스메틱", "리쥬란 화장품", "리쥬란 크림"]},
+  {"key": "illiyoon", "name": "일리윤", "keywords": ["일리윤", "illiyoon"]}
+]

@@ -6,7 +6,7 @@
 # 인증키는 환경변수에서만 읽는다(출력·저장하지 않음).
 #   1·2: NAVER_CLIENT_ID / NAVER_CLIENT_SECRET
 #   3  : NAVER_AD_API_KEY / NAVER_AD_SECRET_KEY / NAVER_AD_CUSTOMER_ID
-# - 부분별로 하루 1번만 받는다. 실패했거나 키가 없던 부분만 다음 회차에 다시 시도(FORCE=1 이면 전부 다시).
+# - 부분별로 하루 1번만 받는다(언급량은 블로그·뉴스·카페·지식iN 각각). 실패했거나 키가 없던 부분만 다음 회차에 다시 시도(FORCE=1 이면 전부 다시).
 # - 호출 사이 5초 쉼. 429만 30·60·120초 간격으로 최대 3번 재시도하고, 401·403 등은 그 부분을 바로 멈춘다(우회하지 않음).
 # - 글 제목·본문·작성자·링크는 저장하지 않는다. 숫자와 단어 집계만 남긴다.
 import base64, collections, datetime, email.utils, hashlib, hmac, html, json, os, re, sys, time
@@ -147,12 +147,26 @@ def dated(kind, g, max_pages):
 
 
 def sec_search():
-    for g in groups:
-        dated('blog', g, 5)
-        dated('news', g, 3)
-        for kind in ('cafearticle', 'kin'):
-            r = hub(f'/search/v1/{kind}', {'query': g['name'], 'display': 1, 'start': 1, 'sort': 'sim'})
-            B[g['key']][kind] = {'total': int(r.get('total', 0))}
+    """블로그·뉴스·카페글·지식iN은 API마다 따로 켜야 하므로, 하나가 막혀도 그것만 건너뛰고 나머지는 받는다."""
+    s = D['sections']['search']
+    kinds, bad = s.setdefault('kinds', {}), []
+    for kind, label in [('blog', '블로그'), ('news', '뉴스'), ('cafearticle', '카페'), ('kin', '지식iN')]:
+        if kinds.get(kind) == T and not FORCE:
+            continue
+        try:
+            for g in groups:
+                if kind in ('blog', 'news'):
+                    dated(kind, g, 5 if kind == 'blog' else 3)
+                else:
+                    r = hub(f'/search/v1/{kind}', {'query': g['name'], 'display': 1, 'start': 1, 'sort': 'sim'})
+                    B[g['key']][kind] = {'total': int(r.get('total', 0))}
+            kinds[kind] = T
+        except Stop as e:
+            bad.append(f'{label} 실패: {e}')
+    if T in kinds.values():
+        s['fetched_on'] = T
+    if bad:
+        raise Stop(' , '.join(bad))
 
 
 # ---------- 2) 쇼핑 인사이트 ----------
@@ -244,7 +258,7 @@ for key, label, ok, need, fn in [
         ('shop', '쇼핑', hub_ok, 'NAVER_CLIENT_ID/NAVER_CLIENT_SECRET', sec_shop),
         ('rel', '연관 검색어', ads_ok, 'NAVER_AD_API_KEY/NAVER_AD_SECRET_KEY/NAVER_AD_CUSTOMER_ID', sec_rel)]:
     s = D['sections'].setdefault(key, {})
-    if s.get('fetched_on') == T and not FORCE:
+    if s.get('fetched_on') == T and s.get('status') == 'ok' and not FORCE:
         msg.append(f'{label} 오늘 이미 받음')
         continue
     if not ok:

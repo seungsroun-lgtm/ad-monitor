@@ -188,6 +188,8 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
 .ntip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px #0002;min-width:170px;z-index:2}.ntip b{display:block;margin-bottom:4px}.ntip div{display:flex;gap:8px;align-items:center;justify-content:space-between}.ntip i,.nsw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 #pNaver .kt td,#pNaver .kt th{white-space:nowrap}@media(max-width:600px){#pNaver .kt td:nth-child(4),#pNaver .kt th:nth-child(4),#pNaver .kt td:nth-child(6),#pNaver .kt th:nth-child(6){display:none}}
 #nChips .chip i{margin-right:6px;vertical-align:0}.nempty{display:grid;place-items:center;min-height:300px;color:var(--mute);text-align:center;padding:20px}
+.nbz h3{margin:0 0 8px}.nbz h4{margin:16px 0 6px;font-size:15px}.nbz .nempty{min-height:90px}.nrel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+#pNaver .nbz .kt td,#pNaver .nbz .kt th{display:table-cell}.nbar{display:block;height:6px;border-radius:0 4px 4px 0;background:var(--s1);margin-top:4px;min-width:2px}.nws{display:flex;flex-wrap:wrap;gap:6px}.nws span{padding:4px 10px;border-radius:99px;background:var(--g2);font-size:14px}
 </style>
 </head>
 <body>
@@ -280,6 +282,19 @@ mark{background:light-dark(#fff1a8,#5a4a00);color:inherit;padding:0 1px;border-r
     <h3 style="margin:0 0 8px">브랜드별 검색 지수</h3>
     <div class="kwrap"><table class="kt"><thead><tr><th>브랜드</th><th class="n">최근 4주 평균</th><th class="n">직전 4주 대비</th><th class="n">최근 1년 평균</th><th class="n">1년 중 최고일</th><th>검색어</th></tr></thead><tbody id="nBody"></tbody></table></div>
     <p class="note">값은 실제 검색 횟수가 아니라 상대 지수입니다. 이 화면의 7개 브랜드 중 최근 1년 하루 검색량이 가장 많았던 날을 100으로 놓고 나머지를 비율로 나타냈습니다. 네이버는 한 번에 5개 그룹까지만 비교해 주므로, 나머지 그룹은 겹치는 기준 브랜드 값으로 맞춰 이어 붙였습니다(작은 오차가 있을 수 있음). '리쥬란'만으로는 시술 검색이 섞여 '리쥬란코스메틱·리쥬란 화장품·리쥬란 크림'으로만 셉니다. 브랜드·검색어는 collector/trend_keywords.json에서 바꿀 수 있습니다.</p>
+  </div>
+  <div class="panel nbz" style="margin-top:16px">
+    <h3>연관 검색어</h3>
+    <div class="chips" id="nRelB" aria-label="연관 검색어 브랜드 선택"></div>
+    <div id="nRel"></div>
+  </div>
+  <div class="panel nbz" style="margin-top:16px">
+    <h3>블로그·뉴스·카페 언급량</h3>
+    <div id="nBuzz"></div>
+  </div>
+  <div class="panel nbz" style="margin-top:16px">
+    <h3>네이버쇼핑 클릭과 고객층</h3>
+    <div id="nShop"></div>
   </div>
 </section>
 
@@ -664,7 +679,32 @@ function nSeries(){
   return{x:keep,lab:keep.map(k=>nMode==='m'?k.replace('-','.'):k),part:keep.map(k=>ix.get(k).length<(nMode==='w'?7:28)),v:g.map(x=>keep.map(k=>{const is=ix.get(k);return is.reduce((s,i)=>s+x.data[i],0)/is.length}))}}
 const nFmt=v=>v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toFixed(2);
 const nDay=t=>t.slice(5).replace('-','/');
+/* 언급량·쇼핑·연관 검색어 (data/naverbuzz.json) */
+let NB=null,nRelK='zeroid';
+const nNum=v=>v==null?'-':Number(v).toLocaleString('ko-KR');
+const nTbl=(h,r)=>`<div class="kwrap"><table class="kt"><thead><tr>${h.map((x,i)=>`<th${i?' class="n"':''}>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`;
+const nChg=(a,b)=>{if(!b)return'-';const c=Math.round(100*(a-b)/b);return(c>0?'▲ ':c<0?'▼ ':'')+Math.abs(c)+'%'};
+async function renderBuzz(){
+  if(!NB){try{const r=await fetch('data/naverbuzz.json');NB=r.ok?await r.json():{}}catch(e){NB={}}}
+  const G=NB.groups||[],st=k=>(NB.sections||{})[k]||{},em=t=>`<div class="nempty">${t}</div>`;
+  if(!G.length){$('#nRelB').innerHTML='';for(const s of['#nRel','#nBuzz','#nShop'])$(s).innerHTML=em('아직 데이터가 없습니다. 다음 수집 때부터 하루 한 번 채워집니다.');return}
+  const bn=g=>esc(g.name)+(g.own?' (자사)':''),tr=(g,c)=>`<tr${g.own?' class="on"':''}><td>${bn(g)}</td>${c.map(x=>`<td class="n">${x}</td>`).join('')}</tr>`;
+  if(!G.some(g=>g.key===nRelK))nRelK=G[0].key;
+  $('#nRelB').innerHTML=G.map(g=>`<button class="chip" data-nk="" data-nr="${esc(g.key)}" aria-pressed="${g.key===nRelK}">${esc(g.name)}</button>`).join('');
+  const b=NB.brands[nRelK]||{},R=b.rel,rows=l=>l.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]+x[2]?nNum(x[1]+x[2]):'20 미만'}</td><td class="n">${x[1]+x[2]?Math.round(100*x[2]/(x[1]+x[2]))+'%':'-'}</td></tr>`);
+  const H=['검색어','월간 검색 횟수','모바일 비중'];
+  $('#nRel').innerHTML=(R?`${R.self?`<p class="note">'${esc(G.find(g=>g.key===nRelK).name)}' 검색 횟수: 최근 30일 <b>${nNum(R.self[0]+R.self[1])}회</b></p>`:''}<div class="nrel"><div><h4>브랜드명이 들어간 검색어</h4>${R.brand.length?nTbl(H,rows(R.brand)):em('없음')}</div><div><h4>그 밖의 연관 검색어</h4>${R.other.length?nTbl(H,rows(R.other)):em('없음')}</div></div><p class="note">출처: 네이버 검색광고 키워드 도구 · ${esc(st('rel').fetched_on||'')} 받음 · 최근 30일 PC+모바일 검색 횟수(네이버는 PC·모바일 각각 10회 미만이면 숫자를 주지 않아 0으로 계산). 검색 횟수가 많은 순으로 각각 15개까지 보여 줍니다.</p>`:`<p class="note">네이버 연관 검색어는 아직 받지 못했습니다${st('rel').status==='nokey'?'(네이버 검색광고 API 키가 필요합니다)':''}. 아래 '블로그에서 함께 나온 말'을 참고해 주세요.</p>`)
+    +`<h4>블로그에서 함께 나온 말</h4>`+((b.words||[]).length?`<div class="nws">${b.words.map(w=>`<span>${esc(w[0])} <b>${w[1]}</b></span>`).join('')}</div><p class="note">최근 블로그 글 ${nNum(b.words_posts)}개의 제목·요약문에 나온 단어와 그 단어가 나온 글 수입니다. 자동 집계라 어색한 단어가 섞일 수 있고, 네이버가 제공하는 연관 검색어와는 다릅니다.</p>`:em('아직 데이터가 없습니다.'));
+  const wk=o=>{const v=Object.entries((o&&o.days)||{}).sort((a,b)=>a[0]<b[0]?-1:1).slice(-7).map(x=>x[1]);return v.length?{a:v.reduce((p,c)=>p+c,0)/v.length,n:v.length}:null};
+  const M=G.map(g=>{const x=NB.brands[g.key]||{};return{g,x,bl:wk(x.blog),nw:wk(x.news)}}).filter(o=>o.x.blog),mx=Math.max(1e-9,...M.map(o=>o.bl?o.bl.a:0));
+  const av=w=>w?nFmt(w.a)+(w.n<7?` <span class="mute small">(${w.n}일)</span>`:''):'-',tot=o=>nNum(o&&o.total);
+  $('#nBuzz').innerHTML=M.length?nTbl(['브랜드','블로그 하루 새 글','뉴스 하루 새 기사','블로그 누적','뉴스 누적','카페 누적','지식iN 누적'],M.map(o=>tr(o.g,[av(o.bl)+(o.bl?`<i class="nbar" style="width:${(100*o.bl.a/mx).toFixed(1)}%"></i>`:''),av(o.nw),tot(o.x.blog),tot(o.x.news),tot(o.x.cafearticle),tot(o.x.kin)])))+`<p class="note">출처: 네이버 검색 (NAVER API HUB) · ${esc(st('search').fetched_on||'')} 받음 · '하루 새 글'은 어제까지 최근 7일의 하루 평균입니다. 글이 아주 많은 브랜드는 최신 글 일부만 받을 수 있어 확인된 날짜 수를 괄호로 적었습니다. '누적'은 브랜드 이름으로 검색했을 때 네이버가 알려 주는 결과 수로, 광고성 글이나 이름만 같은 다른 글도 포함될 수 있습니다.</p>`:em(st('search').status==='error'?'이번에는 언급량을 받지 못했습니다. 다음 수집 때 다시 시도합니다.':'아직 데이터가 없습니다.');
+  const S=G.map(g=>({g,s:(NB.brands[g.key]||{}).shop})).filter(o=>o.s),p=v=>v==null?'-':Math.round(v)+'%',ag=['10','20','30','40','50','60'];
+  $('#nShop').innerHTML=S.length?nTbl(['브랜드','클릭 지수','직전 4주 대비','여성','남성',...ag.map(a=>a==='60'?'60대+':a+'대')],S.map(({g,s})=>tr(g,[nFmt(s.idx),nChg(s.idx,s.prev),p(s.gender.f),p(s.gender.m),...ag.map(a=>{const m=Math.max(...Object.values(s.age));return s.age[a]!=null&&s.age[a]===m?`<b>${p(s.age[a])}</b>`:p(s.age[a])})])))+`<p class="note">출처: 네이버 쇼핑 인사이트 (NAVER API HUB) · 화장품/미용 분야 · 기간 ${esc((NB.shop_range||[]).join(' ~ '))} · 네이버쇼핑에서 브랜드 이름으로 검색한 뒤 상품을 누른 정도입니다. 클릭 지수는 최근 4주 합계가 가장 큰 브랜드를 100으로 놓은 상대값이며 매출이 아닙니다. 성별·연령은 네이버가 준 상대값을 비중으로 바꾼 것이고, 굵은 글씨가 가장 큰 연령대입니다.</p>`:em(st('shop').status==='error'?'이번에는 쇼핑 데이터를 받지 못했습니다. 다음 수집 때 다시 시도합니다.':'아직 데이터가 없습니다.');
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-nr]');if(c){nRelK=c.dataset.nr;renderBuzz()}});
 async function renderNaver(){
+  if(!NB)renderBuzz();
   if(!NT){try{const r=await fetch('data/searchtrend.json');NT=r.ok?await r.json():{}}catch(e){NT={}}}
   if(!NT.groups){$('#nChart').innerHTML='<div class="nempty">아직 검색 트렌드 데이터가 없습니다.<br>네이버 API 키를 설정하면 다음 수집 때부터 하루 한 번 채워집니다.</div>';$('#nChips').innerHTML='';$('#nBody').innerHTML='';$('#nMeta').textContent='';return}
   document.querySelectorAll('#nMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===nMode));

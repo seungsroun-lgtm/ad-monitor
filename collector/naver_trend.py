@@ -1,4 +1,4 @@
-# 네이버 데이터랩 검색어트렌드(공식 Open API) → <repo>/data/searchtrend.json
+# 네이버 검색어 트렌드(네이버 클라우드 NAVER API HUB 공식 API) → <repo>/data/searchtrend.json
 # 사용: python3 naver_trend.py <repo_dir>
 # - 인증키는 환경변수 NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 에서만 읽는다(코드·저장소에 넣지 않음). 없으면 건너뜀.
 # - 비교할 브랜드와 검색어: collector/trend_keywords.json (그룹 순서 = 대시보드 색 순서)
@@ -38,8 +38,8 @@ def call(gs):
     for i, wait in enumerate([0, 30, 60, 120]):
         if wait:
             time.sleep(wait)
-        req = urllib.request.Request('https://openapi.naver.com/v1/datalab/search', data=body, method='POST', headers={
-            'X-Naver-Client-Id': cid, 'X-Naver-Client-Secret': csec, 'Content-Type': 'application/json'})
+        req = urllib.request.Request('https://naverapihub.apigw.ntruss.com/search-trend/v1/search', data=body, method='POST', headers={
+            'X-NCP-APIGW-API-KEY-ID': cid, 'X-NCP-APIGW-API-KEY': csec, 'Content-Type': 'application/json'})
         try:
             r = json.load(urllib.request.urlopen(req, timeout=30))
             res = {}
@@ -78,7 +78,7 @@ top = max((x for s in vals.values() for x in s), default=0) or 1
 data = {
     'fetched_on': today.isoformat(),
     'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
-    'source': '네이버 데이터랩 검색어트렌드 (네이버 Open API)',
+    'source': '네이버 검색어 트렌드 (NAVER API HUB)',
     'start': start.isoformat(), 'end': end.isoformat(), 'unit': 'date', 'anchor': anchor['key'] if len(groups) > 5 else None,
     'dates': dates,
     'groups': [{'key': g['key'], 'name': g['name'], 'own': bool(g.get('own')), 'keywords': g['keywords'],

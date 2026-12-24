@@ -8,6 +8,7 @@
 #   3  : NAVER_AD_API_KEY / NAVER_AD_SECRET_KEY / NAVER_AD_CUSTOMER_ID
 # - 부분별로 하루 1번만 받는다(언급량은 블로그·뉴스·카페·지식iN 각각). 실패했거나 키가 없던 부분만 다음 회차에 다시 시도(FORCE=1 이면 전부 다시).
 # - 호출 사이 5초 쉼. 429만 30·60·120초 간격으로 최대 3번 재시도하고, 401·403 등은 그 부분을 바로 멈춘다(우회하지 않음).
+# - 네이버 서버의 일시 오류(errorCode 500·HTTP 5xx)는 10·20초 뒤 최대 2번만 다시 시도한다.
 # - 글 제목·본문·작성자·링크는 저장하지 않는다. 숫자와 단어 집계만 남긴다.
 import base64, collections, datetime, email.utils, hashlib, hmac, html, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
@@ -42,7 +43,7 @@ class Stop(Exception):
     pass
 
 
-def request(url, headers, body=None):
+def request(url, headers, body=None, retry5=0):
     global calls
     for i, wait in enumerate([0, 30, 60, 120]):
         time.sleep(wait or (GAP if calls else 0))
@@ -55,6 +56,10 @@ def request(url, headers, body=None):
             msg = re.sub(r'\s+', ' ', e.read().decode('utf-8', 'replace'))[:160]
             if e.code == 429 and i < 3:
                 continue
+            if (e.code >= 500 or (e.code == 400 and '"errorCode":500' in msg)) and retry5 < 2:
+                retry5 += 1
+                time.sleep(10 * retry5)
+                return request(url, headers, body, retry5)
             raise Stop(f'HTTP {e.code} {msg}')
         except Exception as e:
             raise Stop(f'{type(e).__name__} {str(e)[:120]}')
@@ -199,13 +204,20 @@ def sec_shop():
         for g in batch:
             vals[g['key']] = [x * f for x in v[g['key']]]
     top = max(sum(v[28:]) for v in vals.values()) or 1     # 최근 4주 합계가 가장 큰 브랜드 = 100
-    res = {}
+    res, bad = {}, []
     for g in groups:
         v = vals[g['key']]
         s = {'idx': round(100 * sum(v[28:]) / top, 2), 'prev': round(100 * sum(v[:28]) / top, 2)}
-        for kind in ('gender', 'age'):
-            r = hub(f'/shopping/v1/category/keyword/{kind}', body={
-                'startDate': s28.isoformat(), 'endDate': end.isoformat(), 'timeUnit': 'date', 'category': CAT, 'keyword': g['name']})
+        for kind, label in (('gender', '성별'), ('age', '연령')):
+            s[kind] = {}
+            try:
+                r = hub(f'/shopping/v1/category/keyword/{kind}', body={
+                    'startDate': s28.isoformat(), 'endDate': end.isoformat(), 'timeUnit': 'date', 'category': CAT, 'keyword': g['name']})
+            except Stop as e:
+                if not re.match(r'HTTP (400|5)', str(e)):
+                    raise                                  # 401·403·429 등은 바로 멈춘다
+                bad.append(f"{g['name']} {label}")        # 서버 오류면 그 칸만 비우고 계속
+                continue
             c = collections.Counter()
             for x in r['results']:
                 for d in x.get('data', []):
@@ -216,6 +228,8 @@ def sec_shop():
     for k, s in res.items():
         B[k]['shop'] = s
     D['shop_range'] = [s28.isoformat(), end.isoformat()]
+    if bad:
+        raise Stop('클릭 지수는 받음, 서버 오류로 빈 항목: ' + ', '.join(bad))
 
 
 # ---------- 3) 연관 검색어 ----------
